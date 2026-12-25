@@ -9,18 +9,17 @@ import sys
 import tempfile
 import time
 from pathlib import Path
-from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from app.config import Settings
+from app.services import retrieval as retrieval_service
 from app.services.cache import Cache
 from app.services.documents import DocumentStore
+from app.services.embeddings import vectorize_query
 from app.services.qdrant_store import QdrantStore
-from app.services import retrieval as v2_retrieval
-from scripts import legacy_embeddings, legacy_retrieval
 
 SAMPLE_PDF = ROOT / "data" / "sample-contract.pdf"
 TOP_K = 6
@@ -189,71 +188,32 @@ async def main() -> None:
         store = DocumentStore(settings, cache, qdrant)
         record = await store.ingest(SAMPLE_PDF.read_bytes(), SAMPLE_PDF.name)
         doc_id = record.document.id
-        chunks = record.document.chunks
 
-        # Frozen legacy snapshot vectors/collection (hash:384).
-        legacy_vectors, legacy_mode = await legacy_embeddings.vectorize(
-            [f"{chunk.heading}\n{chunk.text}" for chunk in chunks], settings
-        )
-        legacy_dim = len(legacy_vectors[0])
-        legacy_collection = f"eval_legacy_{legacy_dim}"
-        qdrant.ensure_collection(legacy_dim)
-        # ensure_collection uses the configured prefix; create the legacy collection name too.
-        from qdrant_client.http import models as qmodels
-        client = qdrant._get_client()
-        if not client.collection_exists(legacy_collection):
-            client.create_collection(
-                collection_name=legacy_collection,
-                vectors_config=qmodels.VectorParams(size=legacy_dim, distance=qmodels.Distance.COSINE),
-            )
-        qdrant.upsert_chunks(legacy_collection, doc_id, chunks, legacy_vectors)
-        legacy_index = legacy_retrieval.build_bm25_index(chunks)
-        legacy_record = SimpleNamespace(
-            document=record.document,
-            index=legacy_index,
-            chunks_by_id=record.chunks_by_id,
-            qdrant=qdrant,
-            collection=legacy_collection,
-            vector_mode=legacy_mode,
-        )
+        async def bm25_only(query: str):
+            return await asyncio.to_thread(record.index.search, query, TOP_K)
 
-        async def legacy_bm25(query: str):
-            return await asyncio.to_thread(legacy_index.search, query, TOP_K)
-
-        async def legacy_dense(query: str):
-            vector = legacy_embeddings._hash_embed(query, legacy_dim)
-            hits = await asyncio.to_thread(qdrant.search, legacy_collection, doc_id, vector, TOP_K * 2)
-            return [(c, s) for c, s in hits if s >= settings.qdrant_min_score][:TOP_K]
-
-        async def legacy_hybrid(query: str):
-            return await legacy_retrieval.retrieve(legacy_record, query, settings)
-
-        async def v2_hybrid(query: str):
-            return await v2_retrieval.retrieve(record, query, settings)
-
-        async def v2_dense(query: str):
-            from app.services.embeddings import vectorize_query
-
+        async def dense_only(query: str):
             vector = await vectorize_query(query, settings, record.vector_mode)
             if vector is None:
                 return []
-            hits = await asyncio.to_thread(qdrant.search, record.collection, doc_id, vector, TOP_K * 2)
-            hits = [(c, s) for c, s in hits if s >= settings.qdrant_min_score][:TOP_K]
-            return hits
+            hits = await asyncio.to_thread(
+                qdrant.search, record.collection, doc_id, vector, TOP_K * 2
+            )
+            hits = [(c, s) for c, s in hits if s >= settings.qdrant_min_score]
+            return retrieval_service._diversify(hits, TOP_K)
+
+        async def hybrid(query: str):
+            return await retrieval_service.retrieve(record, query, settings)
 
         methods = [
-            await evaluate_method("BM25 only (legacy)", legacy_bm25),
-            await evaluate_method("Qdrant hashed only (old)", legacy_dense),
-            await evaluate_method("Legacy hybrid RRF", legacy_hybrid),
-            await evaluate_method("Qdrant hashed only (v2)", v2_dense),
-            await evaluate_method("Improved hybrid (v2)", v2_hybrid),
+            await evaluate_method("BM25 only", bm25_only),
+            await evaluate_method("Qdrant hash vectors only", dense_only),
+            await evaluate_method("Hybrid retrieval", hybrid),
         ]
 
-        # Print compact markdown table and store full JSON for inspection.
         print("Queries:", len(QUERIES), "(25 title, 13 paraphrase, 12 negative); top_k =", TOP_K)
         print()
-        header = "| Method | Recall@6 | MRR@6 | nDCG@6 | Hit@1 | Not-found rate | p50 ms | p95 ms |"
-        print(header)
+        print("| Method | Recall@6 | MRR@6 | nDCG@6 | Hit@1 | Not-found rate | p50 ms | p95 ms |")
         print("|---|---:|---:|---:|---:|---:|---:|---:|")
         for m in methods:
             o = m["overall"]

@@ -64,7 +64,7 @@ class Cache:
                 str(settings.chunk_overlap),
                 settings.embedding_model or "local-hash",
                 f"{settings.qdrant_min_score:.4f}",
-                "retrieval-v2",
+                "retrieval-core",
             ]
         )
         return hashlib.sha256(raw.encode("utf-8")).hexdigest()
