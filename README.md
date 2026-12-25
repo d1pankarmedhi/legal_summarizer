@@ -274,58 +274,304 @@ flowchart TD
 
 ## How the pipeline works
 
-### 1. Extract — text layer first, OCR only when necessary
+The pipeline reads a contract once, turns it into structured sections and chunks, indexes those chunks two ways, then answers each requested clause from the best matching passages. The diagrams below use plain ASCII so they read the same in a terminal, an editor, or GitHub.
+
+### End-to-end flow
+
+```text
+PDF bytes (<= 25 MB, <= 200 pages)
+   |
+   v
++--------------+    +---------------+    +----------------+    +---------------------------+
+| 1 Extract    | -> | 2 Segment     | -> | 3 Chunk        | -> | 4 Index                   |
+| PyMuPDF      |    | numbered      |    | ~1200 chars    |    | BM25 + Qdrant vectors     |
+| text first   |    | sections      |    | 150 overlap    |    | per document              |
++--------------+    +---------------+    +----------------+    +-------------+-------------+
+                                                                              |
+                                                               clause queries (up to 8)
+                                                                              |
+                                                                              v
++--------------+    +---------------+    +----------------+    +---------------------------+
+| 6 Cache      | <- | 5 Generate    | <- | Retrieve       | <- | 4b Hybrid retrieval       |
+| documents +  |    | grounded      |    | top 6 chunks   |    | BM25 + Qdrant -> RRF      |
+| summaries    |    | streaming LLM |    | + citations    |    | + relevance floor         |
++--------------+    +---------------+    +----------------+    +---------------------------+
+```
+
+### 1. Extract: text layer first, OCR only when necessary
 
 PyMuPDF reads each page's text layer with `sort=True`. Only pages with fewer than 40 characters trigger OCR via `page.get_textpage_ocr(...)`; failures (for example, Tesseract not installed) become non-fatal warnings. Each page records how it was extracted (`text`, `ocr`, or `empty`).
 
-On the bundled 10-page sample contract: **10/10 pages via text layer, ~140 ms**, zero OCR.
+```text
+PDF pages on the sample contract:
 
-### 2. Segment — parse contract structure before chunking
+  page  1   text layer   3,296 chars   --> method="text"
+  page  2   text layer   3,891 chars   --> method="text"
+  page  3   text layer   3,980 chars   --> method="text"
+  ...
+  page 10   text layer   1,384 chars   --> method="text"
 
-A contract split every 1,000 characters ignores section boundaries and cuts obligations in half. ClauseSense instead scans lines for sequential top-level sections:
+Per-page decision:
 
-- A line starting with `N.` where `N` is exactly the next expected section number (starting at 1), followed by an ALL-CAPS heading (`1. DUTIES.`, `4. EARLY TERMINATION.`, `9. HARASSMENT. The COMMISSION maintains…`).
-- Headings may be on their own line or share a line with the body; the heading is separated from the remainder.
-- Text before section 1 becomes a **Preamble** section so recitals and parties are never dropped.
-- Documents without sequential numbering fall back to heuristics (`ARTICLE`, `SECTION`, `EXHIBIT`, standalone ALL-CAPS headings), and finally to a single Document section.
+  page.get_text("text", sort=True)
+        |
+        +-- length >= 40 chars? -- yes --> method="text"   (keep text)
+        |
+        +-- no --> page.get_textpage_ocr(...)
+                      |
+                      +-- success --> method="ocr"   (keep OCR text)
+                      |
+                      +-- failure --> method="empty" + non-fatal warning
+```
 
-The sample contract parses into **25 sections** (24 numbered + Preamble), each with page span and character count.
+Result on the bundled 10-page contract: **10/10 pages via text layer, ~140 ms, zero OCR**.
 
-### 3. Chunk — sentence-aware packing inside sections
+### 2. Segment: parse contract structure before chunking
+
+A contract split every 1,000 characters ignores section boundaries and cuts obligations in half. ClauseSense scans lines for sequential top-level sections instead.
+
+```text
+LINE SCANNER (sample contract, pages 1-2)                 PARSER RESULT
+
+Sample Contract                                            preamble: [...]
+Contract No.___________
+PROFESSIONAL SERVICES AGREEMENT
+THIS AGREEMENT made and entered into ...                   preamble: [...]
+
+1.  DUTIES.                                  expected 1 --> Section(number=1, heading="DUTIES")
+    A. CONSULTANT agrees to exercise ...     body
+2.  COMPENSATION.                            expected 2 --> Section(number=2, heading="COMPENSATION")
+    In consideration ...                     body
+3.  TERM. This Agreement shall take effect ...  expected 3 --> Section(
+                                                                  number=3,
+                                                                  heading="TERM",
+                                                                  text="This Agreement shall take effect ..."
+                                                               )
+...
+24. COMPLETE AGREEMENT                       expected 24 --> Section(number=24, ...)
+
+Rejected as headings (not sequential or not block capitals):
+  2. Itemized expenses incurred ...            # scanner expects 3 -> body text
+  1. Labor (staff name, hours ...)             # "Labor" is not ALL CAPS -> body text
+```
+
+Each section record carries everything later stages need for citations:
+
+```text
+Section {
+  number:     4,
+  heading:    "EARLY TERMINATION",
+  page_start: 2,
+  page_end:   3,
+  text:       "C. CONSULTANT may terminate this Agreement by giving ..."
+}
+```
+
+Fallback chain for documents without sequential numbering:
+
+```text
+sequential numbered sections >= 3? -- yes --> use numbered parse
+        |
+        no
+        v
+heuristic headings (ARTICLE / SECTION / EXHIBIT / standalone ALL CAPS) -- yes --> use
+        |
+        no
+        v
+single section: "Document"
+```
+
+Result on the sample contract: **25 sections** (24 numbered sections + Preamble).
+
+### 3. Chunk: sentence-aware packing inside sections
 
 Within each section, paragraphs are split into sentences and packed up to ~1,200 characters with ~150 characters of overlap. Chunks **never cross a section boundary**, so every chunk inherits a trustworthy section number, heading, and page span for citations. The heading is duplicated in the indexed text to boost section-level matches.
 
-### 4. Index & retrieve — hybrid search with fusion
+```text
+Section 2 COMPENSATION (pages 1-2, 3,082 chars)
+  |
+  +-- chunk c1  ~1,180 chars   sentences 1..8
+  |                            section_no=2, heading="COMPENSATION", pages=1-2
+  +-- chunk c2  ~1,150 chars   last ~150 chars of c1 + sentences 9..15
+  +-- chunk c3  ~1,200 chars   ...
+  ...
+
+Boundary rule:
+
+  Section 1 chunks | Section 2 chunks | Section 3 chunks
+                   ^ never split across this line
+
+Pack loop (simplified):
+
+  current = ""
+  for sentence in sentences_of_section:
+      if len(current) + len(sentence) > CHUNK_SIZE:
+          emit(current)
+          current = overlap_tail(current, CHUNK_OVERLAP)
+      current = current + " " + sentence
+  emit(current)
+```
+
+Result on the sample contract: **44 chunks**, each with `section_no`, `heading`, `page_start`, `page_end`, and stable chunk ID (`<doc_id>-c<index>`).
+
+### 4. Index and retrieve: hybrid search with fusion
 
 Two independent rankers run over the same chunks:
 
-- **BM25 (in-process)** — classic keyword scoring (`k1=1.5`, `b=0.75`) with light stemming, stopwords, and a small legal synonym map (e.g. *insurance → coverage, policy*; *termination → cancel, early*; *indemnification → indemnify, liability*). This is fast, explainable, and excellent for legal terms of art.
-- **Qdrant vector search** — cosine similarity over chunk vectors, filtered to the current `doc_id`. If `EMBEDDING_MODEL` is configured, vectors come from any OpenAI-compatible `/embeddings` endpoint. Otherwise a deterministic local **hashed bag-of-words vector** (unigrams + bigrams, signed hashing trick, L2-normalized, 384 dimensions) keeps semantic-style ranking available offline with zero model downloads.
+- **BM25 (in-process)**: classic keyword scoring (`k1=1.5`, `b=0.75`) with light stemming, stopwords, and a small legal synonym map (for example *insurance -> coverage, policy*; *termination -> cancel, early*; *indemnification -> indemnify, liability*). Fast, explainable, and strong on legal terms of art.
+- **Qdrant vector search**: cosine similarity over chunk vectors, filtered to the current `doc_id`. If `EMBEDDING_MODEL` is configured, vectors come from any OpenAI-compatible `/embeddings` endpoint. Otherwise a deterministic local hashed bag-of-words vector (unigrams + bigrams, signed hashing trick, L2-normalized, 384 dimensions) keeps vector ranking available offline with zero model downloads.
 
-The two ranked lists are combined with **Reciprocal Rank Fusion**:
-
+```text
+Clause query: "insurance"
+  tokens + synonyms: insur, insurer, coverage, policy
+             |
+     +-------+--------+
+     |                |
+     v                v
+  BM25 ranker      Qdrant nearest neighbors
+  (in-process)     (filtered by doc_id)
+     |                |
+     +-------+--------+
+             |
+             v
+  RRF: 1/(60 + rank_bm25) + 1/(60 + rank_qdrant)
+             |
+             v
+       top 6 chunks
 ```
-RRF score(chunk) = 1 / (60 + bm25_rank) + 1 / (60 + qdrant_rank)
+
+Example retrieval outcomes on the sample contract (local hash vectors, 44 chunks):
+
+```text
+Clause                  BM25 hits   Qdrant top cosine   Result
+"insurance"             3           0.358               found; §6 INSURANCE ranked first
+"indemnification"       3           0.074               found via BM25; §5 ranked first
+"early termination"     3           0.129               found via BM25; §4 ranked first
+"quantum entanglement"  0           0.085               below 0.25 floor -> Clause Not Found
 ```
 
-If BM25 finds zero lexical matches, only Qdrant hits above `QDRANT_MIN_SCORE` survive. That relevance floor is why a clause like *“quantum entanglement”* returns **Clause Not Found** without calling the LLM at all.
+Vector source selection:
 
-### 5. Generate — grounded, concurrent, streamed
+```text
+EMBEDDING_MODEL set? -- yes --> OpenAI-compatible /embeddings --> semantic vectors
+        |
+        no or request fails
+        v
+local hashed vectors (384 dims, unigrams + bigrams)
+```
+
+If BM25 finds zero lexical matches, only Qdrant hits at or above `QDRANT_MIN_SCORE` (default 0.25) survive. That relevance floor is why a clause like "quantum entanglement" returns **Clause Not Found** without calling the LLM at all.
+
+### 5. Generate: grounded, concurrent, streamed
 
 For each requested clause (up to 8):
 
-- Chunks are formatted with explicit headers: `[Source 3 | Section 5 — INDEMNIFICATION… | page 3]`.
+- Chunks are formatted with explicit headers: `[Source 3 | Section 5 - INDEMNIFICATION... | page 3]`.
 - The system prompt restricts answers to the context, temperature is 0, and the model is instructed to reply `Clause Not Found` when unsupported.
 - Up to 4 clauses summarize concurrently (`MAX_CONCURRENCY`), each streaming tokens to the browser as SSE `clause_delta` events.
 - Requests retry once if they fail before the first token, use explicit connect/read timeouts, and run a stream filter that strips inline think blocks if a local model emits them in content.
 - **Citations are never requested from the LLM.** After retrieval, the top distinct sections are converted to citation objects (`section_no`, `heading`, `page_start`, `page_end`, relevance score) and attached to the finished clause.
 
-Providers are resolved automatically: `openai` if an API key or custom base URL is set → `ollama` if reachable → deterministic `extractive` fallback (sentence selection by query-term overlap) so the app never hard-fails offline.
+```text
+Retrieved chunks -> grounded prompt -> streamed tokens -> SSE -> browser
 
-### 6. Cache — skip work that was already done
+Prompt context:
 
-- **Document cache**: parsed sections and chunks are stored under `.cache/legal_summarizer/documents/` keyed by SHA-256 (plus chunk settings). Re-uploading the same PDF skips extraction, segmentation, and chunking; BM25/vector indexing still runs to bind to the current store.
-- **Summary cache**: keyed by document hash + normalized clause + provider + model + `TOP_K` + token limit. Re-running the same clauses returns cached summaries instantly (and still replays as normal SSE events).
+  [Source 1 | Section 6 - INSURANCE | pages 3-5]
+  CONSULTANT, at its sole cost and expense, ... $1,000,000 ...
+
+  [Source 2 | Section 6 - INSURANCE | pages 3-5]
+  ...
+
+Messages:
+
+  system: You are a contract analyst ...
+  user:   Clause to summarize: Insurance
+          Document context: [sources above]
+          Write one concise paragraph ...
+          If the context does not address this clause, reply exactly 'Clause Not Found'.
+
+Request options: temperature=0, stream=true, max_tokens=500
+```
+
+SSE output looks like this (one clause):
+
+```text
+data: {"type":"clause_start","index":2,"clause":"Insurance","mode":"ollama"}
+
+data: {"type":"clause_delta","index":2,"delta":"The Contract requires "}
+
+data: {"type":"clause_delta","index":2,"delta":"CONSULTANT to maintain "}
+
+...
+
+data: {"type":"clause_done","index":2,"clause":"Insurance","found":true,
+       "summary":"The Contract requires CONSULTANT to maintain ...",
+       "citations":[{"section_no":6,"heading":"INSURANCE","page_start":3,"page_end":5,"score":0.032}],
+       "timings":{"retrieve_ms":4.2,"llm_ms":3100.5,"total_ms":3105.1}}
+```
+
+Concurrent clauses share one document index but keep separate streams:
+
+```text
+Concurrency limit MAX_CONCURRENCY=4:
+
+  clause 0 ── retrieve ──▶ LLM stream ██████████──▶ clause_done
+  clause 1 ── retrieve ──▶ LLM stream █████████████──▶ clause_done
+  clause 2 ── retrieve ──▶ LLM stream ████████──▶ clause_done
+  clause 3 ── retrieve ──▶ no relevant chunks ──▶ Clause Not Found (no LLM call)
+                                                                    |
+                                                      remaining clauses wait for a slot
+```
+
+Provider resolution happens per job before summarization:
+
+```text
+custom OPENAI_API_KEY or OPENAI_BASE_URL? -- yes --> openai
+        |
+        no
+        v
+Ollama /api/tags reachable? -- yes --> ollama
+        |
+        no
+        v
+extractive fallback (sentence selection, always available offline)
+```
+
+### 6. Cache: skip work that was already done
+
+```text
+Document cache key:
+
+  sha256(pdf bytes) + chunk_size + chunk_overlap
+    -> .cache/legal_summarizer/documents/<hash>.json
+
+Summary cache key:
+
+  sha256(sha256_doc | normalized clause | provider | model | top_k | max_tokens)
+    -> .cache/legal_summarizer/summaries/<hash>.json
+
+Re-upload the same PDF:   document cache hit (~0.3 s ingest path)
+Repeat the same clause:   summary cache hit (~0.03 s job completion)
+```
+
+Cached summaries still replay through the normal SSE event sequence (`clause_start`, one `clause_delta`, `clause_done` with `cached: true`), so the UI code path stays the same.
+
+### Example event sequence
+
+```text
+Local run: 10-page sample contract, Ollama qwen3.5:0.8b, 5 clauses, embedded Qdrant
+
+  t = 0.00 s   POST /api/documents                       -> 202 {document_id, job_id}
+  t = 0.15 s   extract + segment + chunk                  -> 10 pages, 25 sections, 44 chunks
+  t = 4.16 s   BM25 + 384d vectors + Qdrant upsert        -> document + indexed SSE events
+  t = 4.17 s   5 clauses begin retrieval                  -> clause_start events
+  t = 5.19 s   "quantum entanglement" finishes            -> Clause Not Found, no LLM call
+  t = 9.48 s   first token from Ollama                    -> clause_delta stream begins
+  t = 20.70 s  final clause done                          -> done event with timings
+```
+
+The extra seconds before `document` on a fresh embedded-Qdrant process are local startup overhead; with the Qdrant service in Docker Compose, indexing stays in the tens of milliseconds.
 
 ---
 
