@@ -82,12 +82,6 @@ Each clause appears as an editorial entry with its plain-English summary, model 
 
 ![ClauseSense completed review](docs/screenshots/results.png)
 
-### Mobile layout
-
-On narrow screens the sheet stacks into one column with 44 px touch targets and no horizontal overflow.
-
-<img src="docs/screenshots/mobile.png" alt="ClauseSense on a phone: stacked setup pane and summary entries" width="320">
-
 ---
 
 ## Quick start
