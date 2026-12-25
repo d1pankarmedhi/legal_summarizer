@@ -81,8 +81,9 @@ async def resolve_provider(settings: Settings) -> ProviderInfo:
     return ProviderInfo(name="extractive", model="extractive")
 
 
-def build_context(chunks: list[Chunk]) -> str:
+def build_context(chunks: list[Chunk], max_chars: int = 14000) -> str:
     blocks: list[str] = []
+    used = 0
     for number, chunk in enumerate(chunks, start=1):
         section_label = f"Section {chunk.section_no}" if chunk.section_no else "Section"
         pages = (
@@ -90,14 +91,24 @@ def build_context(chunks: list[Chunk]) -> str:
             if chunk.page_start == chunk.page_end
             else f"pages {chunk.page_start}-{chunk.page_end}"
         )
-        blocks.append(
-            f"[Source {number} | {section_label} — {chunk.heading} | {pages}]\n{chunk.text}"
-        )
+        header = f"[Source {number} | {section_label} — {chunk.heading} | {pages}]"
+        block = f"{header}\n{chunk.text}"
+        separator = 2 if blocks else 0
+        if used + separator + len(block) <= max_chars:
+            blocks.append(block)
+            used += separator + len(block)
+            continue
+        remaining = max_chars - used - separator - len(header) - 2
+        if remaining >= 200:
+            blocks.append(f"{header}\n{chunk.text[:remaining].rstrip()} … [truncated]")
+        elif blocks:
+            blocks[-1] = blocks[-1] + "\n… [context truncated]"
+        break
     return "\n\n".join(blocks)
 
 
 def build_messages(clause: str, chunks: list[Chunk]) -> list[dict[str, str]]:
-    context = build_context(chunks)[:14000]
+    context = build_context(chunks)
     user_prompt = (
         f"Clause to summarize: {clause}\n\n"
         f"Document context:\n{context}\n\n"

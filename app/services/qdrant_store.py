@@ -60,6 +60,15 @@ class QdrantStore:
                                 size=dim, distance=qmodels.Distance.COSINE
                             ),
                         )
+                        if self.mode == "remote":
+                            try:
+                                client.create_payload_index(
+                                    collection_name=name,
+                                    field_name="doc_id",
+                                    field_schema=qmodels.PayloadSchemaType.KEYWORD,
+                                )
+                            except Exception as exc:
+                                logger.warning("Could not create doc_id payload index: %s", exc)
                 return name
             except Exception as exc:
                 last_error = exc

@@ -1,0 +1,4337 @@
+{
+  "queries": [
+    {
+      "query": "parties to the agreement",
+      "gold": [
+        0
+      ],
+      "kind": "title"
+    },
+    {
+      "query": "duties",
+      "gold": [
+        1
+      ],
+      "kind": "title"
+    },
+    {
+      "query": "compensation",
+      "gold": [
+        2
+      ],
+      "kind": "title"
+    },
+    {
+      "query": "term",
+      "gold": [
+        3
+      ],
+      "kind": "title"
+    },
+    {
+      "query": "early termination",
+      "gold": [
+        4
+      ],
+      "kind": "title"
+    },
+    {
+      "query": "indemnification",
+      "gold": [
+        5
+      ],
+      "kind": "title"
+    },
+    {
+      "query": "insurance",
+      "gold": [
+        6
+      ],
+      "kind": "title"
+    },
+    {
+      "query": "federal, state and local laws",
+      "gold": [
+        7
+      ],
+      "kind": "title"
+    },
+    {
+      "query": "equal employment opportunity",
+      "gold": [
+        8
+      ],
+      "kind": "title"
+    },
+    {
+      "query": "harassment",
+      "gold": [
+        9
+      ],
+      "kind": "title"
+    },
+    {
+      "query": "licenses",
+      "gold": [
+        10
+      ],
+      "kind": "title"
+    },
+    {
+      "query": "independent consultant status",
+      "gold": [
+        11
+      ],
+      "kind": "title"
+    },
+    {
+      "query": "retention and audit of records",
+      "gold": [
+        12
+      ],
+      "kind": "title"
+    },
+    {
+      "query": "inspection of work",
+      "gold": [
+        13
+      ],
+      "kind": "title"
+    },
+    {
+      "query": "acknowledgment",
+      "gold": [
+        14
+      ],
+      "kind": "title"
+    },
+    {
+      "query": "work products",
+      "gold": [
+        15
+      ],
+      "kind": "title"
+    },
+    {
+      "query": "safety",
+      "gold": [
+        16
+      ],
+      "kind": "title"
+    },
+    {
+      "query": "modification of agreement",
+      "gold": [
+        17
+      ],
+      "kind": "title"
+    },
+    {
+      "query": "disputes",
+      "gold": [
+        18
+      ],
+      "kind": "title"
+    },
+    {
+      "query": "audit review procedures",
+      "gold": [
+        19
+      ],
+      "kind": "title"
+    },
+    {
+      "query": "subcontracting",
+      "gold": [
+        20
+      ],
+      "kind": "title"
+    },
+    {
+      "query": "nonassignment",
+      "gold": [
+        21
+      ],
+      "kind": "title"
+    },
+    {
+      "query": "rebates, kickbacks or other unlawful consideration",
+      "gold": [
+        22
+      ],
+      "kind": "title"
+    },
+    {
+      "query": "notification",
+      "gold": [
+        23
+      ],
+      "kind": "title"
+    },
+    {
+      "query": "complete agreement",
+      "gold": [
+        24
+      ],
+      "kind": "title"
+    },
+    {
+      "query": "how much will the consultant be paid",
+      "gold": [
+        2
+      ],
+      "kind": "paraphrase"
+    },
+    {
+      "query": "how are invoices paid",
+      "gold": [
+        2
+      ],
+      "kind": "paraphrase"
+    },
+    {
+      "query": "when does the contract begin and how long does it last",
+      "gold": [
+        3
+      ],
+      "kind": "paraphrase"
+    },
+    {
+      "query": "can the commission cancel the contract before it ends",
+      "gold": [
+        4
+      ],
+      "kind": "paraphrase"
+    },
+    {
+      "query": "hold harmless",
+      "gold": [
+        5
+      ],
+      "kind": "paraphrase"
+    },
+    {
+      "query": "what insurance must the consultant maintain",
+      "gold": [
+        6
+      ],
+      "kind": "paraphrase"
+    },
+    {
+      "query": "workplace harassment and discrimination policy",
+      "gold": [
+        8,
+        9
+      ],
+      "kind": "paraphrase"
+    },
+    {
+      "query": "keeping records for inspection",
+      "gold": [
+        12,
+        13
+      ],
+      "kind": "paraphrase"
+    },
+    {
+      "query": "hiring subcontractors without consent",
+      "gold": [
+        20
+      ],
+      "kind": "paraphrase"
+    },
+    {
+      "query": "who owns material produced under the agreement",
+      "gold": [
+        15
+      ],
+      "kind": "paraphrase"
+    },
+    {
+      "query": "how disagreements are resolved",
+      "gold": [
+        18
+      ],
+      "kind": "paraphrase"
+    },
+    {
+      "query": "how to give formal notice",
+      "gold": [
+        23
+      ],
+      "kind": "paraphrase"
+    },
+    {
+      "query": "entire agreement supersedes prior understandings",
+      "gold": [
+        24
+      ],
+      "kind": "paraphrase"
+    },
+    {
+      "query": "quantum entanglement",
+      "gold": [],
+      "kind": "negative"
+    },
+    {
+      "query": "cryptocurrency mining rights",
+      "gold": [],
+      "kind": "negative"
+    },
+    {
+      "query": "stock option vesting",
+      "gold": [],
+      "kind": "negative"
+    },
+    {
+      "query": "environmental carbon credits",
+      "gold": [],
+      "kind": "negative"
+    },
+    {
+      "query": "export control sanctions",
+      "gold": [],
+      "kind": "negative"
+    },
+    {
+      "query": "foreign intelligence surveillance",
+      "gold": [],
+      "kind": "negative"
+    },
+    {
+      "query": "bankruptcy liquidation preference",
+      "gold": [],
+      "kind": "negative"
+    },
+    {
+      "query": "force majeure pandemic",
+      "gold": [],
+      "kind": "negative"
+    },
+    {
+      "query": "visa sponsorship",
+      "gold": [],
+      "kind": "negative"
+    },
+    {
+      "query": "software bug bounty",
+      "gold": [],
+      "kind": "negative"
+    },
+    {
+      "query": "maritime salvage award",
+      "gold": [],
+      "kind": "negative"
+    },
+    {
+      "query": "spacecraft launch liability",
+      "gold": [],
+      "kind": "negative"
+    }
+  ],
+  "methods": [
+    {
+      "name": "BM25 only (legacy)",
+      "overall": {
+        "recall@6": 0.9473684210526315,
+        "mrr@6": 0.8728070175438597,
+        "ndcg@6": 0.8915770052998382,
+        "hit@1": 0.8157894736842105,
+        "not_found_rate": 0.75,
+        "false_found_rate": 0.25,
+        "latency_median_ms": 0.23325002985075116,
+        "latency_p95_ms": 0.3182999789714813
+      },
+      "by_kind": {
+        "title": {
+          "recall": 0.96,
+          "mrr": 0.92,
+          "ndcg": 0.9304743802857166,
+          "hit1": 0.88
+        },
+        "paraphrase": {
+          "recall": 0.9230769230769231,
+          "mrr": 0.782051282051282,
+          "ndcg": 0.8167743610962259,
+          "hit1": 0.6923076923076923
+        }
+      },
+      "rows": [
+        {
+          "query": "parties to the agreement",
+          "kind": "title",
+          "gold": [
+            0
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            15,
+            24,
+            17
+          ]
+        },
+        {
+          "query": "duties",
+          "kind": "title",
+          "gold": [
+            1
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            1,
+            8
+          ]
+        },
+        {
+          "query": "compensation",
+          "kind": "title",
+          "gold": [
+            2
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            2,
+            22,
+            8
+          ]
+        },
+        {
+          "query": "term",
+          "kind": "title",
+          "gold": [
+            3
+          ],
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            24,
+            3,
+            6,
+            13,
+            10
+          ]
+        },
+        {
+          "query": "early termination",
+          "kind": "title",
+          "gold": [
+            4
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            4,
+            8,
+            3,
+            22
+          ]
+        },
+        {
+          "query": "indemnification",
+          "kind": "title",
+          "gold": [
+            5
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            5,
+            6,
+            4,
+            22
+          ]
+        },
+        {
+          "query": "insurance",
+          "kind": "title",
+          "gold": [
+            6
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            6
+          ]
+        },
+        {
+          "query": "federal, state and local laws",
+          "kind": "title",
+          "gold": [
+            7
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            7,
+            8,
+            10,
+            18,
+            12
+          ]
+        },
+        {
+          "query": "equal employment opportunity",
+          "kind": "title",
+          "gold": [
+            8
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            8,
+            9
+          ]
+        },
+        {
+          "query": "harassment",
+          "kind": "title",
+          "gold": [
+            9
+          ],
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            8,
+            9
+          ]
+        },
+        {
+          "query": "licenses",
+          "kind": "title",
+          "gold": [
+            10
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            10,
+            15,
+            13,
+            8
+          ]
+        },
+        {
+          "query": "independent consultant status",
+          "kind": "title",
+          "gold": [
+            11
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            11,
+            8,
+            6,
+            4
+          ]
+        },
+        {
+          "query": "retention and audit of records",
+          "kind": "title",
+          "gold": [
+            12
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            12,
+            13,
+            19,
+            18,
+            15
+          ]
+        },
+        {
+          "query": "inspection of work",
+          "kind": "title",
+          "gold": [
+            13
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            13,
+            15,
+            12
+          ]
+        },
+        {
+          "query": "acknowledgment",
+          "kind": "title",
+          "gold": [
+            14
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            14
+          ]
+        },
+        {
+          "query": "work products",
+          "kind": "title",
+          "gold": [
+            15
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            15,
+            2,
+            5,
+            6
+          ]
+        },
+        {
+          "query": "safety",
+          "kind": "title",
+          "gold": [
+            16
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            16
+          ]
+        },
+        {
+          "query": "modification of agreement",
+          "kind": "title",
+          "gold": [
+            17
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            17,
+            24,
+            6,
+            3,
+            4
+          ]
+        },
+        {
+          "query": "disputes",
+          "kind": "title",
+          "gold": [
+            18
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            18,
+            19,
+            7,
+            10,
+            3,
+            8
+          ]
+        },
+        {
+          "query": "audit review procedures",
+          "kind": "title",
+          "gold": [
+            19
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            19,
+            13,
+            12,
+            18,
+            15
+          ]
+        },
+        {
+          "query": "subcontracting",
+          "kind": "title",
+          "gold": [
+            20
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            20,
+            21,
+            6,
+            4,
+            12
+          ]
+        },
+        {
+          "query": "nonassignment",
+          "kind": "title",
+          "gold": [
+            21
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            21,
+            20,
+            6,
+            4,
+            12
+          ]
+        },
+        {
+          "query": "rebates, kickbacks or other unlawful consideration",
+          "kind": "title",
+          "gold": [
+            22
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            22,
+            9,
+            19,
+            18,
+            2,
+            24
+          ]
+        },
+        {
+          "query": "notification",
+          "kind": "title",
+          "gold": [
+            23
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            23,
+            3,
+            17,
+            7,
+            4
+          ]
+        },
+        {
+          "query": "complete agreement",
+          "kind": "title",
+          "gold": [
+            24
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            24,
+            18,
+            15,
+            17
+          ]
+        },
+        {
+          "query": "how much will the consultant be paid",
+          "kind": "paraphrase",
+          "gold": [
+            2
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            2,
+            22,
+            5
+          ]
+        },
+        {
+          "query": "how are invoices paid",
+          "kind": "paraphrase",
+          "gold": [
+            2
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            2,
+            22,
+            5
+          ]
+        },
+        {
+          "query": "when does the contract begin and how long does it last",
+          "kind": "paraphrase",
+          "gold": [
+            3
+          ],
+          "recall": 1.0,
+          "mrr": 0.16666666666666666,
+          "ndcg": 0.3562071871080222,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            6,
+            1,
+            20,
+            0,
+            24,
+            3
+          ]
+        },
+        {
+          "query": "can the commission cancel the contract before it ends",
+          "kind": "paraphrase",
+          "gold": [
+            4
+          ],
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            3,
+            4,
+            8,
+            22,
+            6
+          ]
+        },
+        {
+          "query": "hold harmless",
+          "kind": "paraphrase",
+          "gold": [
+            5
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            5
+          ]
+        },
+        {
+          "query": "what insurance must the consultant maintain",
+          "kind": "paraphrase",
+          "gold": [
+            6
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            6
+          ]
+        },
+        {
+          "query": "workplace harassment and discrimination policy",
+          "kind": "paraphrase",
+          "gold": [
+            8,
+            9
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            9,
+            8,
+            6
+          ]
+        },
+        {
+          "query": "keeping records for inspection",
+          "kind": "paraphrase",
+          "gold": [
+            12,
+            13
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            12,
+            13,
+            19,
+            15,
+            18
+          ]
+        },
+        {
+          "query": "hiring subcontractors without consent",
+          "kind": "paraphrase",
+          "gold": [
+            20
+          ],
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            21,
+            20,
+            15,
+            1,
+            6
+          ]
+        },
+        {
+          "query": "who owns material produced under the agreement",
+          "kind": "paraphrase",
+          "gold": [
+            15
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            15,
+            20,
+            14,
+            6,
+            12
+          ]
+        },
+        {
+          "query": "how disagreements are resolved",
+          "kind": "paraphrase",
+          "gold": [
+            18
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "how to give formal notice",
+          "kind": "paraphrase",
+          "gold": [
+            23
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            23,
+            4,
+            7,
+            3,
+            6
+          ]
+        },
+        {
+          "query": "entire agreement supersedes prior understandings",
+          "kind": "paraphrase",
+          "gold": [
+            24
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            24,
+            17,
+            21,
+            15,
+            2
+          ]
+        },
+        {
+          "query": "quantum entanglement",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "cryptocurrency mining rights",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 1.0,
+          "sections": [
+            15,
+            11,
+            22,
+            24
+          ]
+        },
+        {
+          "query": "stock option vesting",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "environmental carbon credits",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "export control sanctions",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 1.0,
+          "sections": [
+            11
+          ]
+        },
+        {
+          "query": "foreign intelligence surveillance",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "bankruptcy liquidation preference",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "force majeure pandemic",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "visa sponsorship",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "software bug bounty",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "maritime salvage award",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "spacecraft launch liability",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 1.0,
+          "sections": [
+            5,
+            6,
+            4,
+            22
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Qdrant hashed only (old)",
+      "overall": {
+        "recall@6": 0.23684210526315788,
+        "mrr@6": 0.23684210526315788,
+        "ndcg@6": 0.23684210526315788,
+        "hit@1": 0.23684210526315788,
+        "not_found_rate": 1.0,
+        "false_found_rate": 0.0,
+        "latency_median_ms": 1.2316000065766275,
+        "latency_p95_ms": 1.5460000140592456
+      },
+      "by_kind": {
+        "title": {
+          "recall": 0.28,
+          "mrr": 0.28,
+          "ndcg": 0.28,
+          "hit1": 0.28
+        },
+        "paraphrase": {
+          "recall": 0.15384615384615385,
+          "mrr": 0.15384615384615385,
+          "ndcg": 0.15384615384615385,
+          "hit1": 0.15384615384615385
+        }
+      },
+      "rows": [
+        {
+          "query": "parties to the agreement",
+          "kind": "title",
+          "gold": [
+            0
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            24,
+            12,
+            2,
+            17,
+            6,
+            22
+          ]
+        },
+        {
+          "query": "duties",
+          "kind": "title",
+          "gold": [
+            1
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "compensation",
+          "kind": "title",
+          "gold": [
+            2
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "term",
+          "kind": "title",
+          "gold": [
+            3
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "early termination",
+          "kind": "title",
+          "gold": [
+            4
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "indemnification",
+          "kind": "title",
+          "gold": [
+            5
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "insurance",
+          "kind": "title",
+          "gold": [
+            6
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            6
+          ]
+        },
+        {
+          "query": "federal, state and local laws",
+          "kind": "title",
+          "gold": [
+            7
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            7,
+            8
+          ]
+        },
+        {
+          "query": "equal employment opportunity",
+          "kind": "title",
+          "gold": [
+            8
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "harassment",
+          "kind": "title",
+          "gold": [
+            9
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "licenses",
+          "kind": "title",
+          "gold": [
+            10
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "independent consultant status",
+          "kind": "title",
+          "gold": [
+            11
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            11
+          ]
+        },
+        {
+          "query": "retention and audit of records",
+          "kind": "title",
+          "gold": [
+            12
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            12
+          ]
+        },
+        {
+          "query": "inspection of work",
+          "kind": "title",
+          "gold": [
+            13
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            13
+          ]
+        },
+        {
+          "query": "acknowledgment",
+          "kind": "title",
+          "gold": [
+            14
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "work products",
+          "kind": "title",
+          "gold": [
+            15
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "safety",
+          "kind": "title",
+          "gold": [
+            16
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "modification of agreement",
+          "kind": "title",
+          "gold": [
+            17
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            24,
+            13,
+            12,
+            5,
+            6
+          ]
+        },
+        {
+          "query": "disputes",
+          "kind": "title",
+          "gold": [
+            18
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "audit review procedures",
+          "kind": "title",
+          "gold": [
+            19
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "subcontracting",
+          "kind": "title",
+          "gold": [
+            20
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "nonassignment",
+          "kind": "title",
+          "gold": [
+            21
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "rebates, kickbacks or other unlawful consideration",
+          "kind": "title",
+          "gold": [
+            22
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            22
+          ]
+        },
+        {
+          "query": "notification",
+          "kind": "title",
+          "gold": [
+            23
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "complete agreement",
+          "kind": "title",
+          "gold": [
+            24
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            24
+          ]
+        },
+        {
+          "query": "how much will the consultant be paid",
+          "kind": "paraphrase",
+          "gold": [
+            2
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            2,
+            8,
+            21
+          ]
+        },
+        {
+          "query": "how are invoices paid",
+          "kind": "paraphrase",
+          "gold": [
+            2
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "when does the contract begin and how long does it last",
+          "kind": "paraphrase",
+          "gold": [
+            3
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "can the commission cancel the contract before it ends",
+          "kind": "paraphrase",
+          "gold": [
+            4
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            21,
+            2,
+            6,
+            19,
+            18
+          ]
+        },
+        {
+          "query": "hold harmless",
+          "kind": "paraphrase",
+          "gold": [
+            5
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "what insurance must the consultant maintain",
+          "kind": "paraphrase",
+          "gold": [
+            6
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            6
+          ]
+        },
+        {
+          "query": "workplace harassment and discrimination policy",
+          "kind": "paraphrase",
+          "gold": [
+            8,
+            9
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "keeping records for inspection",
+          "kind": "paraphrase",
+          "gold": [
+            12,
+            13
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "hiring subcontractors without consent",
+          "kind": "paraphrase",
+          "gold": [
+            20
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "who owns material produced under the agreement",
+          "kind": "paraphrase",
+          "gold": [
+            15
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "how disagreements are resolved",
+          "kind": "paraphrase",
+          "gold": [
+            18
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "how to give formal notice",
+          "kind": "paraphrase",
+          "gold": [
+            23
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "entire agreement supersedes prior understandings",
+          "kind": "paraphrase",
+          "gold": [
+            24
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "quantum entanglement",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "cryptocurrency mining rights",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "stock option vesting",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "environmental carbon credits",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "export control sanctions",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "foreign intelligence surveillance",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "bankruptcy liquidation preference",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "force majeure pandemic",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "visa sponsorship",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "software bug bounty",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "maritime salvage award",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "spacecraft launch liability",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        }
+      ]
+    },
+    {
+      "name": "Legacy hybrid RRF",
+      "overall": {
+        "recall@6": 0.8947368421052632,
+        "mrr@6": 0.7947368421052632,
+        "ndcg@6": 0.8165599954914816,
+        "hit@1": 0.7631578947368421,
+        "not_found_rate": 0.75,
+        "false_found_rate": 0.25,
+        "latency_median_ms": 1.581749995239079,
+        "latency_p95_ms": 2.551600045990199
+      },
+      "by_kind": {
+        "title": {
+          "recall": 0.96,
+          "mrr": 0.898,
+          "ndcg": 0.9127011746123174,
+          "hit1": 0.88
+        },
+        "paraphrase": {
+          "recall": 0.7692307692307693,
+          "mrr": 0.5961538461538461,
+          "ndcg": 0.6316731125667975,
+          "hit1": 0.5384615384615384
+        }
+      },
+      "rows": [
+        {
+          "query": "parties to the agreement",
+          "kind": "title",
+          "gold": [
+            0
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            24,
+            17,
+            12,
+            15,
+            6
+          ]
+        },
+        {
+          "query": "duties",
+          "kind": "title",
+          "gold": [
+            1
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            1,
+            8,
+            11,
+            6
+          ]
+        },
+        {
+          "query": "compensation",
+          "kind": "title",
+          "gold": [
+            2
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            2,
+            8,
+            11,
+            12
+          ]
+        },
+        {
+          "query": "term",
+          "kind": "title",
+          "gold": [
+            3
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            3,
+            24,
+            6,
+            13
+          ]
+        },
+        {
+          "query": "early termination",
+          "kind": "title",
+          "gold": [
+            4
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            4,
+            3,
+            11,
+            14,
+            8
+          ]
+        },
+        {
+          "query": "indemnification",
+          "kind": "title",
+          "gold": [
+            5
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            5,
+            16,
+            22,
+            6
+          ]
+        },
+        {
+          "query": "insurance",
+          "kind": "title",
+          "gold": [
+            6
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            6
+          ]
+        },
+        {
+          "query": "federal, state and local laws",
+          "kind": "title",
+          "gold": [
+            7
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            7,
+            8,
+            10,
+            13,
+            5
+          ]
+        },
+        {
+          "query": "equal employment opportunity",
+          "kind": "title",
+          "gold": [
+            8
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            8,
+            9,
+            2,
+            14
+          ]
+        },
+        {
+          "query": "harassment",
+          "kind": "title",
+          "gold": [
+            9
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            9,
+            8,
+            24,
+            0,
+            13
+          ]
+        },
+        {
+          "query": "licenses",
+          "kind": "title",
+          "gold": [
+            10
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            10,
+            15,
+            11,
+            13,
+            1,
+            8
+          ]
+        },
+        {
+          "query": "independent consultant status",
+          "kind": "title",
+          "gold": [
+            11
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            11,
+            8,
+            6,
+            4
+          ]
+        },
+        {
+          "query": "retention and audit of records",
+          "kind": "title",
+          "gold": [
+            12
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            12,
+            13,
+            18,
+            19,
+            15
+          ]
+        },
+        {
+          "query": "inspection of work",
+          "kind": "title",
+          "gold": [
+            13
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            13,
+            15,
+            18,
+            2,
+            19
+          ]
+        },
+        {
+          "query": "acknowledgment",
+          "kind": "title",
+          "gold": [
+            14
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            14,
+            24,
+            22,
+            23,
+            16
+          ]
+        },
+        {
+          "query": "work products",
+          "kind": "title",
+          "gold": [
+            15
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            15,
+            5,
+            2,
+            11
+          ]
+        },
+        {
+          "query": "safety",
+          "kind": "title",
+          "gold": [
+            16
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            16,
+            6,
+            15,
+            24,
+            23,
+            22
+          ]
+        },
+        {
+          "query": "modification of agreement",
+          "kind": "title",
+          "gold": [
+            17
+          ],
+          "recall": 1.0,
+          "mrr": 0.2,
+          "ndcg": 0.38685280723454163,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            24,
+            6,
+            12,
+            0,
+            17
+          ]
+        },
+        {
+          "query": "disputes",
+          "kind": "title",
+          "gold": [
+            18
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            18,
+            19,
+            13,
+            5,
+            7,
+            10
+          ]
+        },
+        {
+          "query": "audit review procedures",
+          "kind": "title",
+          "gold": [
+            19
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            19,
+            13,
+            12,
+            18,
+            15
+          ]
+        },
+        {
+          "query": "subcontracting",
+          "kind": "title",
+          "gold": [
+            20
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            20,
+            21,
+            2,
+            16,
+            6,
+            24
+          ]
+        },
+        {
+          "query": "nonassignment",
+          "kind": "title",
+          "gold": [
+            21
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            21,
+            12,
+            20,
+            2,
+            15
+          ]
+        },
+        {
+          "query": "rebates, kickbacks or other unlawful consideration",
+          "kind": "title",
+          "gold": [
+            22
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            22,
+            9,
+            24,
+            6,
+            19
+          ]
+        },
+        {
+          "query": "notification",
+          "kind": "title",
+          "gold": [
+            23
+          ],
+          "recall": 1.0,
+          "mrr": 0.25,
+          "ndcg": 0.43067655807339306,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            3,
+            17,
+            7,
+            23,
+            6,
+            4
+          ]
+        },
+        {
+          "query": "complete agreement",
+          "kind": "title",
+          "gold": [
+            24
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            24,
+            17,
+            6,
+            0
+          ]
+        },
+        {
+          "query": "how much will the consultant be paid",
+          "kind": "paraphrase",
+          "gold": [
+            2
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            2,
+            6,
+            17,
+            8
+          ]
+        },
+        {
+          "query": "how are invoices paid",
+          "kind": "paraphrase",
+          "gold": [
+            2
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            2,
+            22,
+            8,
+            12
+          ]
+        },
+        {
+          "query": "when does the contract begin and how long does it last",
+          "kind": "paraphrase",
+          "gold": [
+            3
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            12,
+            2,
+            6,
+            15,
+            1,
+            8
+          ]
+        },
+        {
+          "query": "can the commission cancel the contract before it ends",
+          "kind": "paraphrase",
+          "gold": [
+            4
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            3,
+            2,
+            19,
+            6,
+            1,
+            20
+          ]
+        },
+        {
+          "query": "hold harmless",
+          "kind": "paraphrase",
+          "gold": [
+            5
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            5,
+            7,
+            8,
+            6,
+            10,
+            1
+          ]
+        },
+        {
+          "query": "what insurance must the consultant maintain",
+          "kind": "paraphrase",
+          "gold": [
+            6
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            6,
+            11
+          ]
+        },
+        {
+          "query": "workplace harassment and discrimination policy",
+          "kind": "paraphrase",
+          "gold": [
+            8,
+            9
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            9,
+            8,
+            6,
+            5,
+            13
+          ]
+        },
+        {
+          "query": "keeping records for inspection",
+          "kind": "paraphrase",
+          "gold": [
+            12,
+            13
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            12,
+            15,
+            13,
+            4,
+            24
+          ]
+        },
+        {
+          "query": "hiring subcontractors without consent",
+          "kind": "paraphrase",
+          "gold": [
+            20
+          ],
+          "recall": 1.0,
+          "mrr": 0.25,
+          "ndcg": 0.43067655807339306,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            21,
+            15,
+            1,
+            20,
+            22
+          ]
+        },
+        {
+          "query": "who owns material produced under the agreement",
+          "kind": "paraphrase",
+          "gold": [
+            15
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            15,
+            17,
+            24,
+            20,
+            12
+          ]
+        },
+        {
+          "query": "how disagreements are resolved",
+          "kind": "paraphrase",
+          "gold": [
+            18
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "how to give formal notice",
+          "kind": "paraphrase",
+          "gold": [
+            23
+          ],
+          "recall": 1.0,
+          "mrr": 0.25,
+          "ndcg": 0.43067655807339306,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            6,
+            3,
+            8,
+            23,
+            15,
+            4
+          ]
+        },
+        {
+          "query": "entire agreement supersedes prior understandings",
+          "kind": "paraphrase",
+          "gold": [
+            24
+          ],
+          "recall": 1.0,
+          "mrr": 0.25,
+          "ndcg": 0.43067655807339306,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            6,
+            15,
+            3,
+            24
+          ]
+        },
+        {
+          "query": "quantum entanglement",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "cryptocurrency mining rights",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 1.0,
+          "sections": [
+            15,
+            14,
+            2,
+            11,
+            12
+          ]
+        },
+        {
+          "query": "stock option vesting",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "environmental carbon credits",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "export control sanctions",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 1.0,
+          "sections": [
+            11,
+            2,
+            1,
+            24,
+            4
+          ]
+        },
+        {
+          "query": "foreign intelligence surveillance",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "bankruptcy liquidation preference",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "force majeure pandemic",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "visa sponsorship",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "software bug bounty",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "maritime salvage award",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "spacecraft launch liability",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 1.0,
+          "sections": [
+            6,
+            5,
+            1,
+            24,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Qdrant hashed only (v2)",
+      "overall": {
+        "recall@6": 0.4342105263157895,
+        "mrr@6": 0.4342105263157895,
+        "ndcg@6": 0.42747570911412935,
+        "hit@1": 0.42105263157894735,
+        "not_found_rate": 1.0,
+        "false_found_rate": 0.0,
+        "latency_median_ms": 1.2603499926626682,
+        "latency_p95_ms": 1.7322000348940492
+      },
+      "by_kind": {
+        "title": {
+          "recall": 0.64,
+          "mrr": 0.62,
+          "ndcg": 0.6252371901428583,
+          "hit1": 0.6
+        },
+        "paraphrase": {
+          "recall": 0.038461538461538464,
+          "mrr": 0.07692307692307693,
+          "ndcg": 0.047165168674266025,
+          "hit1": 0.07692307692307693
+        }
+      },
+      "rows": [
+        {
+          "query": "parties to the agreement",
+          "kind": "title",
+          "gold": [
+            0
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "duties",
+          "kind": "title",
+          "gold": [
+            1
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "compensation",
+          "kind": "title",
+          "gold": [
+            2
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "term",
+          "kind": "title",
+          "gold": [
+            3
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "early termination",
+          "kind": "title",
+          "gold": [
+            4
+          ],
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            22,
+            4
+          ]
+        },
+        {
+          "query": "indemnification",
+          "kind": "title",
+          "gold": [
+            5
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "insurance",
+          "kind": "title",
+          "gold": [
+            6
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            6
+          ]
+        },
+        {
+          "query": "federal, state and local laws",
+          "kind": "title",
+          "gold": [
+            7
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            7,
+            8,
+            10
+          ]
+        },
+        {
+          "query": "equal employment opportunity",
+          "kind": "title",
+          "gold": [
+            8
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            8
+          ]
+        },
+        {
+          "query": "harassment",
+          "kind": "title",
+          "gold": [
+            9
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            9
+          ]
+        },
+        {
+          "query": "licenses",
+          "kind": "title",
+          "gold": [
+            10
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            10
+          ]
+        },
+        {
+          "query": "independent consultant status",
+          "kind": "title",
+          "gold": [
+            11
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            11
+          ]
+        },
+        {
+          "query": "retention and audit of records",
+          "kind": "title",
+          "gold": [
+            12
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            12
+          ]
+        },
+        {
+          "query": "inspection of work",
+          "kind": "title",
+          "gold": [
+            13
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            13
+          ]
+        },
+        {
+          "query": "acknowledgment",
+          "kind": "title",
+          "gold": [
+            14
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            14
+          ]
+        },
+        {
+          "query": "work products",
+          "kind": "title",
+          "gold": [
+            15
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            15
+          ]
+        },
+        {
+          "query": "safety",
+          "kind": "title",
+          "gold": [
+            16
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            16
+          ]
+        },
+        {
+          "query": "modification of agreement",
+          "kind": "title",
+          "gold": [
+            17
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "disputes",
+          "kind": "title",
+          "gold": [
+            18
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            18
+          ]
+        },
+        {
+          "query": "audit review procedures",
+          "kind": "title",
+          "gold": [
+            19
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            19
+          ]
+        },
+        {
+          "query": "subcontracting",
+          "kind": "title",
+          "gold": [
+            20
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            15
+          ]
+        },
+        {
+          "query": "nonassignment",
+          "kind": "title",
+          "gold": [
+            21
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            21,
+            13
+          ]
+        },
+        {
+          "query": "rebates, kickbacks or other unlawful consideration",
+          "kind": "title",
+          "gold": [
+            22
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            22
+          ]
+        },
+        {
+          "query": "notification",
+          "kind": "title",
+          "gold": [
+            23
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            14
+          ]
+        },
+        {
+          "query": "complete agreement",
+          "kind": "title",
+          "gold": [
+            24
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "how much will the consultant be paid",
+          "kind": "paraphrase",
+          "gold": [
+            2
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            6
+          ]
+        },
+        {
+          "query": "how are invoices paid",
+          "kind": "paraphrase",
+          "gold": [
+            2
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "when does the contract begin and how long does it last",
+          "kind": "paraphrase",
+          "gold": [
+            3
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "can the commission cancel the contract before it ends",
+          "kind": "paraphrase",
+          "gold": [
+            4
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            3
+          ]
+        },
+        {
+          "query": "hold harmless",
+          "kind": "paraphrase",
+          "gold": [
+            5
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "what insurance must the consultant maintain",
+          "kind": "paraphrase",
+          "gold": [
+            6
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "workplace harassment and discrimination policy",
+          "kind": "paraphrase",
+          "gold": [
+            8,
+            9
+          ],
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            9
+          ]
+        },
+        {
+          "query": "keeping records for inspection",
+          "kind": "paraphrase",
+          "gold": [
+            12,
+            13
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "hiring subcontractors without consent",
+          "kind": "paraphrase",
+          "gold": [
+            20
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "who owns material produced under the agreement",
+          "kind": "paraphrase",
+          "gold": [
+            15
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "how disagreements are resolved",
+          "kind": "paraphrase",
+          "gold": [
+            18
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "how to give formal notice",
+          "kind": "paraphrase",
+          "gold": [
+            23
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            5
+          ]
+        },
+        {
+          "query": "entire agreement supersedes prior understandings",
+          "kind": "paraphrase",
+          "gold": [
+            24
+          ],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "quantum entanglement",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "cryptocurrency mining rights",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "stock option vesting",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "environmental carbon credits",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "export control sanctions",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "foreign intelligence surveillance",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "bankruptcy liquidation preference",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "force majeure pandemic",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "visa sponsorship",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "software bug bounty",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "maritime salvage award",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "spacecraft launch liability",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        }
+      ]
+    },
+    {
+      "name": "Improved hybrid (v2)",
+      "overall": {
+        "recall@6": 1.0,
+        "mrr@6": 0.9407894736842105,
+        "ndcg@6": 0.9558806794417833,
+        "hit@1": 0.8947368421052632,
+        "not_found_rate": 0.75,
+        "false_found_rate": 0.25,
+        "latency_median_ms": 1.6581000236328691,
+        "latency_p95_ms": 2.4619000032544136
+      },
+      "by_kind": {
+        "title": {
+          "recall": 1.0,
+          "mrr": 0.97,
+          "ndcg": 0.9772270623229358,
+          "hit1": 0.96
+        },
+        "paraphrase": {
+          "recall": 1.0,
+          "mrr": 0.8846153846153846,
+          "ndcg": 0.9148299431318748,
+          "hit1": 0.7692307692307693
+        }
+      },
+      "rows": [
+        {
+          "query": "parties to the agreement",
+          "kind": "title",
+          "gold": [
+            0
+          ],
+          "recall": 1.0,
+          "mrr": 0.25,
+          "ndcg": 0.43067655807339306,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            24,
+            15,
+            17,
+            0
+          ]
+        },
+        {
+          "query": "duties",
+          "kind": "title",
+          "gold": [
+            1
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            1,
+            8
+          ]
+        },
+        {
+          "query": "compensation",
+          "kind": "title",
+          "gold": [
+            2
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            2,
+            8,
+            6,
+            11
+          ]
+        },
+        {
+          "query": "term",
+          "kind": "title",
+          "gold": [
+            3
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            3,
+            6,
+            24,
+            13
+          ]
+        },
+        {
+          "query": "early termination",
+          "kind": "title",
+          "gold": [
+            4
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            4,
+            3,
+            22,
+            8
+          ]
+        },
+        {
+          "query": "indemnification",
+          "kind": "title",
+          "gold": [
+            5
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            5,
+            6,
+            4,
+            22,
+            16
+          ]
+        },
+        {
+          "query": "insurance",
+          "kind": "title",
+          "gold": [
+            6
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            6,
+            24,
+            5,
+            11,
+            9
+          ]
+        },
+        {
+          "query": "federal, state and local laws",
+          "kind": "title",
+          "gold": [
+            7
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            7,
+            8,
+            10,
+            18,
+            5
+          ]
+        },
+        {
+          "query": "equal employment opportunity",
+          "kind": "title",
+          "gold": [
+            8
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            8,
+            9
+          ]
+        },
+        {
+          "query": "harassment",
+          "kind": "title",
+          "gold": [
+            9
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            9,
+            8
+          ]
+        },
+        {
+          "query": "licenses",
+          "kind": "title",
+          "gold": [
+            10
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            10,
+            15,
+            13,
+            8
+          ]
+        },
+        {
+          "query": "independent consultant status",
+          "kind": "title",
+          "gold": [
+            11
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            11,
+            8,
+            6,
+            4
+          ]
+        },
+        {
+          "query": "retention and audit of records",
+          "kind": "title",
+          "gold": [
+            12
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            12,
+            19,
+            13,
+            18,
+            15
+          ]
+        },
+        {
+          "query": "inspection of work",
+          "kind": "title",
+          "gold": [
+            13
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            13,
+            15,
+            12,
+            6
+          ]
+        },
+        {
+          "query": "acknowledgment",
+          "kind": "title",
+          "gold": [
+            14
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            14
+          ]
+        },
+        {
+          "query": "work products",
+          "kind": "title",
+          "gold": [
+            15
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            15,
+            6,
+            20,
+            13
+          ]
+        },
+        {
+          "query": "safety",
+          "kind": "title",
+          "gold": [
+            16
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            16
+          ]
+        },
+        {
+          "query": "modification of agreement",
+          "kind": "title",
+          "gold": [
+            17
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            17,
+            24,
+            6,
+            3,
+            4
+          ]
+        },
+        {
+          "query": "disputes",
+          "kind": "title",
+          "gold": [
+            18
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            18,
+            19,
+            7,
+            10,
+            3,
+            8
+          ]
+        },
+        {
+          "query": "audit review procedures",
+          "kind": "title",
+          "gold": [
+            19
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            19,
+            12,
+            13,
+            18,
+            15
+          ]
+        },
+        {
+          "query": "subcontracting",
+          "kind": "title",
+          "gold": [
+            20
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            20,
+            15,
+            6,
+            12
+          ]
+        },
+        {
+          "query": "nonassignment",
+          "kind": "title",
+          "gold": [
+            21
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            21,
+            13,
+            4,
+            15,
+            8
+          ]
+        },
+        {
+          "query": "rebates, kickbacks or other unlawful consideration",
+          "kind": "title",
+          "gold": [
+            22
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            22,
+            9,
+            19,
+            18,
+            2,
+            24
+          ]
+        },
+        {
+          "query": "notification",
+          "kind": "title",
+          "gold": [
+            23
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            23,
+            3,
+            17,
+            7,
+            4
+          ]
+        },
+        {
+          "query": "complete agreement",
+          "kind": "title",
+          "gold": [
+            24
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            24,
+            18,
+            15,
+            17,
+            6
+          ]
+        },
+        {
+          "query": "how much will the consultant be paid",
+          "kind": "paraphrase",
+          "gold": [
+            2
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            2,
+            22,
+            6,
+            5
+          ]
+        },
+        {
+          "query": "how are invoices paid",
+          "kind": "paraphrase",
+          "gold": [
+            2
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            2,
+            22,
+            6,
+            5
+          ]
+        },
+        {
+          "query": "when does the contract begin and how long does it last",
+          "kind": "paraphrase",
+          "gold": [
+            3
+          ],
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            6,
+            3,
+            17,
+            11,
+            13
+          ]
+        },
+        {
+          "query": "can the commission cancel the contract before it ends",
+          "kind": "paraphrase",
+          "gold": [
+            4
+          ],
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            3,
+            4,
+            8,
+            22
+          ]
+        },
+        {
+          "query": "hold harmless",
+          "kind": "paraphrase",
+          "gold": [
+            5
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            5,
+            6,
+            4,
+            22,
+            16
+          ]
+        },
+        {
+          "query": "what insurance must the consultant maintain",
+          "kind": "paraphrase",
+          "gold": [
+            6
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            6,
+            9,
+            12,
+            24,
+            5
+          ]
+        },
+        {
+          "query": "workplace harassment and discrimination policy",
+          "kind": "paraphrase",
+          "gold": [
+            8,
+            9
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            9,
+            8,
+            6,
+            24
+          ]
+        },
+        {
+          "query": "keeping records for inspection",
+          "kind": "paraphrase",
+          "gold": [
+            12,
+            13
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            12,
+            13,
+            15,
+            19
+          ]
+        },
+        {
+          "query": "hiring subcontractors without consent",
+          "kind": "paraphrase",
+          "gold": [
+            20
+          ],
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": [
+            15,
+            20,
+            6,
+            21
+          ]
+        },
+        {
+          "query": "who owns material produced under the agreement",
+          "kind": "paraphrase",
+          "gold": [
+            15
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            15,
+            6,
+            20,
+            14
+          ]
+        },
+        {
+          "query": "how disagreements are resolved",
+          "kind": "paraphrase",
+          "gold": [
+            18
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            18,
+            7,
+            19,
+            10,
+            3,
+            8
+          ]
+        },
+        {
+          "query": "how to give formal notice",
+          "kind": "paraphrase",
+          "gold": [
+            23
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            23,
+            4,
+            6,
+            8
+          ]
+        },
+        {
+          "query": "entire agreement supersedes prior understandings",
+          "kind": "paraphrase",
+          "gold": [
+            24
+          ],
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "hit1": 1.0,
+          "false_found": 0.0,
+          "sections": [
+            24,
+            17,
+            15,
+            21
+          ]
+        },
+        {
+          "query": "quantum entanglement",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "cryptocurrency mining rights",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 1.0,
+          "sections": [
+            15,
+            11,
+            22,
+            24
+          ]
+        },
+        {
+          "query": "stock option vesting",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "environmental carbon credits",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "export control sanctions",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 1.0,
+          "sections": [
+            11
+          ]
+        },
+        {
+          "query": "foreign intelligence surveillance",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "bankruptcy liquidation preference",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "force majeure pandemic",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "visa sponsorship",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "software bug bounty",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "maritime salvage award",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 0.0,
+          "sections": []
+        },
+        {
+          "query": "spacecraft launch liability",
+          "kind": "negative",
+          "gold": [],
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "hit1": 0.0,
+          "false_found": 1.0,
+          "sections": [
+            5,
+            6,
+            22,
+            4,
+            16
+          ]
+        }
+      ]
+    }
+  ]
+}

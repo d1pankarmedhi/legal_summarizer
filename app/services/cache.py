@@ -60,6 +60,11 @@ class Cache:
                 model,
                 str(settings.top_k),
                 str(settings.llm_max_tokens),
+                str(settings.chunk_size),
+                str(settings.chunk_overlap),
+                settings.embedding_model or "local-hash",
+                f"{settings.qdrant_min_score:.4f}",
+                "retrieval-v2",
             ]
         )
         return hashlib.sha256(raw.encode("utf-8")).hexdigest()

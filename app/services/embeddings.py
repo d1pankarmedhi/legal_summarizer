@@ -4,6 +4,7 @@ import hashlib
 import logging
 import math
 import re
+from collections import Counter
 from itertools import pairwise
 
 import httpx
@@ -50,17 +51,30 @@ async def embed_texts(texts: list[str], settings: Settings) -> list[list[float]]
 
 
 def _hash_embed(text: str, dim: int) -> list[float]:
-    """Deterministic hashed bag-of-words vector (unigrams + bigrams), L2-normalized."""
+    """Deterministic hashed vector: lexically normalized unigrams + bigrams.
+
+    Uses the same tokenizer and stopword/generic filtering as BM25 so hashed
+    vectors are not dominated by boilerplate shared by every chunk. Term
+    frequency is sublinear (1 + log tf) and bigrams carry reduced weight.
+    """
+    # Lazy import avoids an import cycle: retrieval imports this module.
+    from app.services.retrieval import _GENERIC_QUERY_TERMS, tokenize
+
     vector = [0.0] * dim
-    words = _WORD_RE.findall(text.lower())
-    features: list[str] = list(words)
-    features.extend(f"{a}_{b}" for a, b in pairwise(words))
-    for feature in features:
+    words = [word for word in tokenize(text) if word not in _GENERIC_QUERY_TERMS]
+    if not words:
+        return vector
+    counts = Counter(words)
+    features: list[tuple[str, float]] = [
+        (f"w:{word}", 1.0 + math.log(count)) for word, count in counts.items()
+    ]
+    features.extend((f"b:{left}_{right}", 0.7) for left, right in pairwise(words))
+    for feature, weight in features:
         digest = hashlib.blake2b(feature.encode("utf-8"), digest_size=8).digest()
         value = int.from_bytes(digest, "little")
         index = value % dim
         sign = 1.0 if (value >> 63) & 1 else -1.0
-        vector[index] += sign
+        vector[index] += sign * weight
     norm = math.sqrt(sum(v * v for v in vector))
     if norm:
         vector = [v / norm for v in vector]
