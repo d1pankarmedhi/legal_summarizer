@@ -1,0 +1,14 @@
+.venv
+.cache
+.git
+.gitignore
+.env
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+frontend/node_modules
+frontend/dist
+tests
+data
+PLAN.md

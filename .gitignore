@@ -128,6 +128,12 @@ ENV/
 env.bak/
 venv.bak/
 
+# Local app caches and frontend build output
+.cache/
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
 # Spyder project settings
 .spyderproject
 .spyproject

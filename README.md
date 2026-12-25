@@ -1,93 +1,573 @@
-<div align="center">
+# ClauseSense — Legal Document Summarizer
 
-# **Legal Summarizer**  
+<p align="center">
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white&style=flat-square">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.115%2B-009688?logo=fastapi&logoColor=white&style=flat-square">
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black&style=flat-square">
+  <img alt="Vite 8" src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white&style=flat-square">
+  <img alt="TypeScript 7" src="https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white&style=flat-square">
+  <img alt="Qdrant" src="https://img.shields.io/badge/Qdrant-vector%20store-DC244C?logo=qdrant&logoColor=white&style=flat-square">
+  <img alt="Ollama" src="https://img.shields.io/badge/Ollama-local%20LLM-000000?logo=ollama&logoColor=white&style=flat-square">
+  <img alt="Docker Compose" src="https://img.shields.io/badge/Docker%20Compose-ready-2496ED?logo=docker&logoColor=white&style=flat-square">
+  <img alt="Tests: 6 passed" src="https://img.shields.io/badge/tests-6%20passed-brightgreen?style=flat-square">
+  <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square">
+</p>
 
-![Pandas](https://img.shields.io/badge/Pandas-1.3.3-150458.svg?style=flat&logo=pandas&logoColor=white)  ![Python](https://img.shields.io/badge/Python-3.10-3776AB.svg?style=flat&logo=python&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-1.27.2-FF4B4B.svg?style=flat&logo=Streamlit&logoColor=white)
+<p align="center">
+  <strong>Drop in a contract. Pick the clauses you care about. Get plain-English summaries streamed live with citations to the exact section and page.</strong><br/>
+  FastAPI · Vite + React + TypeScript · Qdrant · hybrid BM25 + vector retrieval · Ollama / OpenAI-compatible LLM
+</p>
 
- **Summarizing legal documents made easy using Retrieval-Augmented Generation (RAG) and Large Language Models (LLMs).**  
+<p align="center">
+  <img src="docs/screenshots/landing.png" alt="ClauseSense home screen: upload a PDF, pick clauses, and start a review" width="900">
+  <br/><em>Clean review desk: drop a PDF, choose suggested or custom clauses, and watch the pipeline work.</em>
+</p>
 
-</div>
-
----
-
-## **📌 Overview**  
-Legal documents are often dense, complex, and difficult for non-lawyers to understand. This project leverages **Information Retrieval** and **Context Augmentation** using **Large Language Models (LLMs)** to simplify and summarize contracts, agreements, and other legal texts.
-
-<div align="center">
-  <img src="https://github.com/d1pankarmedhi/legal_summarizer/assets/136924835/4968735b-b3a8-4633-8edd-6b8bed7ba558"/>
-  <p><i>Fig: High-level system architecture</i></p>
-</div>
-
----
-
-## **🚨 The Problem: Understanding Legal Documents is Hard**  
-- Legal documents use **complex terminologies** that require domain expertise.  
-- They contain **long, dense sentences** that make key information difficult to extract.  
-- They rely on **statutes, legal citations, and references**, assuming prior knowledge.  
-- The **conservative and risk-averse language** results in intricate phrasing.  
-- Misinterpretation can lead to **serious consequences**, discouraging individuals from handling contracts themselves.  
+> ⚖️ ClauseSense is a drafting aid, not legal advice. Every summary is grounded in retrieved excerpts and ships with deterministic citations so a human can verify it against the source.
 
 ---
 
-## **🤖 The Solution: AI-Powered Legal Summarization**  
-With the advancements in **Large Language Models (LLMs)**, we can now:  
-✅ **Extract key insights** from legal documents  
-✅ **Summarize complex clauses** into easy-to-read formats  
-✅ **Retrieve relevant information** using **RAG (Retrieval-Augmented Generation)**  
-✅ **Improve accessibility** of legal content for non-lawyers  
+## Table of contents
+
+1. [Why this exists (the educational bit)](#why-this-exists)
+2. [Screenshots](#screenshots)
+3. [Quick start](#quick-start)
+4. [System architecture](#system-architecture)
+5. [How the pipeline works](#how-the-pipeline-works)
+6. [How we built it](#how-we-built-it)
+7. [Engineering decisions & trade-offs](#engineering-decisions--trade-offs)
+8. [Performance notes](#performance-notes)
+9. [Local development](#local-development)
+10. [Configuration](#configuration)
+11. [API reference](#api-reference)
+12. [Testing](#testing)
+13. [Project layout](#project-layout)
+14. [Limitations & next steps](#limitations--next-steps)
 
 ---
 
-## **📌 How Does It Work?**  
-### **🔍 Retrieval-Augmented Generation (RAG)**  
-**RAG** enhances the summarization process by first searching for relevant content and then reconstructing it using an LLM.
+## Why this exists
 
-**Step 1: Document Processing**
-- Processing complex agreements, contracts and other legal documents, extracting information using OCR, transformers, etc and chunking, and tagging them with relevant topics for efficient keyword search. 
+Legal documents are dense, cross-referenced, and written for lawyers. A typical services agreement packs 20+ numbered sections into ten pages, with obligations scattered across letters, sub-clauses, and exhibits. Reading it line by line is slow; skimming risks missing deadlines, caps, or indemnities.
 
-**Step 2: Document Retrieval**  
-- Uses **BM25 ranking** (keyword-based) or **Semantic Search** (context-based) to fetch relevant parts of legal documents.  
+This project demonstrates a practical, end-to-end **Retrieval-Augmented Generation (RAG)** system for one focused task: *summarize a requested clause from a contract, with receipts.*
 
-**Step 3: Context Augmentation**  
-- The retrieved text is then passed to an **LLM** to generate a structured and readable summary.  
+The key ideas you can learn from the code:
 
-Learn More About RAG
-🔗 [Exploring the Power of RAG & OpenAI’s Function Calling for Q&A](https://dipankarmedh1.medium.com/exploring-the-power-of-rag-and-openais-function-calling-for-question-answering-d512c45c56b5)  
+- **Structure first, then chunks.** Parsing a contract's numbered sections before splitting it into chunks keeps clause context intact.
+- **Hybrid retrieval beats keyword-only.** BM25 finds exact legal terms; Qdrant vector search catches semantic similarity; Reciprocal Rank Fusion combines both rankings.
+- **Citations shouldn't be generated by the LLM.** We attach section numbers, headings, and page spans deterministically from retrieval metadata — the model only writes prose.
+- **Streaming is a UX feature, not an optimization.** SSE pushes tokens per clause as they are generated, so the page feels fast even when a local 0.8B model takes seconds to think.
+- **Make the LLM swappable and optional.** The same backend talks to OpenAI-compatible APIs, a local Ollama instance, or a deterministic extractive fallback so the project runs anywhere with zero keys.
+
+This repo started as a small Streamlit + LangChain + Weaviate prototype and was rebuilt into a production-shaped full-stack app. The story is in [How we built it](#how-we-built-it).
 
 ---
 
-## **🛠 Installation & Setup**  
-### **1️⃣ Create a Virtual Environment**
+## Screenshots
+
+### Landing / empty state
+
+![ClauseSense landing screen](docs/screenshots/landing.png)
+
+### Live streaming with cached results alongside
+
+When a clause repeats, its summary is served instantly from cache; new clauses stream token-by-token from Ollama while cached cards appear immediately.
+
+![ClauseSense streaming a live summary](docs/screenshots/streaming.png)
+
+### Completed review with citations and document outline
+
+Each clause appears as an editorial entry with its plain-English summary, model metadata, source pills (section, heading, pages), and timings. The outline stays tucked in the setup pane until needed, and the report can be downloaded as Markdown.
+
+![ClauseSense completed review](docs/screenshots/results.png)
+
+### Mobile layout
+
+On narrow screens the sheet stacks into one column with 44 px touch targets and no horizontal overflow.
+
+<img src="docs/screenshots/mobile.png" alt="ClauseSense on a phone: stacked setup pane and summary entries" width="320">
+
+---
+
+## Quick start
+
+### Option A — Docker Compose (recommended)
+
+Three containers: **Qdrant**, the **FastAPI API**, and the **Vite frontend served by nginx** with unbuffered SSE proxying.
+
 ```bash
-$ python -m venv venv
-$ venv\Scripts\activate  # Windows
-$ source venv/bin/activate  # macOS/Linux
+# Optional: configure an LLM. Without a key, auto → local Ollama → extractive fallback
+cp .env.example .env
+
+docker compose up --build
 ```
 
-### **2️⃣ Install Dependencies**
+> Older Docker installs use `docker-compose` instead of `docker compose`.
+
+Open **http://localhost:8080**.
+
+| Service | URL | Purpose |
+|---|---|---|
+| Frontend | http://localhost:8080 | nginx serves the built React app and proxies `/api` |
+| API / Swagger | http://localhost:8000/docs | FastAPI OpenAPI docs |
+| Qdrant | http://localhost:6333/dashboard | vector store dashboard (data in `qdrant_data` volume) |
+
+Provider selection inside Docker:
+- **OpenAI-compatible**: set `OPENAI_API_KEY` (and optionally `OPENAI_BASE_URL` / `LLM_MODEL`) in `.env`.
+- **Ollama on the host**: reachable via `host.docker.internal:11434`. Start Ollama with `OLLAMA_HOST=0.0.0.0 ollama serve` so the container can connect.
+- **Nothing configured**: deterministic extractive summaries — the app still works end-to-end offline.
+
+Stop with `docker compose down` (add `-v` to delete Qdrant/cache volumes).
+
+### Option B — Local dev
+
 ```bash
-$ pip install -r requirements.txt
+# Backend — http://127.0.0.1:8000  (uv manages Python + deps)
+uv sync
+cp .env.example .env       # optional
+uv run uvicorn app.main:app --reload --port 8000
+
+# Frontend — http://127.0.0.1:5173  (Vite proxies /api to :8000)
+cd frontend
+npm install
+npm run dev
 ```
 
-### **3️⃣ Run the Application**
-```bash
-$ streamlit run summarize.py
+- **Qdrant**: leave `QDRANT_URL` blank to use qdrant-client's embedded local store in `.cache/legal_summarizer/qdrant` — no server needed. To use a server:
+  ```bash
+  docker run -d --name qdrant -p 6333:6333 qdrant/qdrant:latest
+  # then set QDRANT_URL=http://127.0.0.1:6333 in .env
+  ```
+- **Local Ollama**:
+  ```bash
+  ollama pull qwen3.5:0.8b
+  ollama serve
+  ```
+  For Ollama the backend sends `reasoning_effort: "none"` so thinking models answer directly instead of spending their token budget on reasoning traces.
+- **Single-server mode**: run `cd frontend && npm run build`. If `frontend/dist` exists, FastAPI serves it at http://127.0.0.1:8000 alongside the API.
+
+---
+
+## System architecture
+
+### High-level components
+
+```mermaid
+flowchart LR
+    subgraph Client["Browser"]
+        UI["React 19 + TypeScript<br/>Vite SPA"]
+        Cards["Streaming summary cards<br/>citations · outline · report"]
+        UI --> Cards
+    end
+
+    subgraph Compose["Docker Compose network"]
+        Web["web · nginx<br/>static build + /api proxy"]
+        API["api · FastAPI / uvicorn<br/>jobs · SSE · cache"]
+        QD[("qdrant · Qdrant<br/>vectors + payload")]
+    end
+
+    subgraph Storage["Local state"]
+        Cache[("Disk cache<br/>documents · summaries")]
+    end
+
+    subgraph Providers["LLM providers (auto-selected)"]
+        OpenAI["OpenAI-compatible API"]
+        Ollama["Local Ollama"]
+        Extract["Extractive fallback"]
+    end
+
+    UI -->|"POST /api/documents"| Web
+    Cards -->|"GET /api/jobs/:id/stream (SSE)"| Web
+    Web -->|"proxy_pass /api"| API
+    API -->|"upsert · query_points"| QD
+    API --> Cache
+    API -->|"stream /chat/completions"| OpenAI
+    API -->|"stream /chat/completions"| Ollama
+    API -.->|"no model reachable"| Extract
+
+    classDef client fill:#fffdf8,stroke:#8a3328,color:#1c1a16
+    classDef service fill:#f3efe6,stroke:#9c7438,color:#1c1a16
+    classDef store fill:#e6efe8,stroke:#3d6350,color:#1c1a16
+    classDef llm fill:#f6e7e2,stroke:#8a3328,color:#1c1a16
+    class UI,Cards client
+    class Web,API service
+    class QD,Cache store
+    class OpenAI,Ollama,Extract llm
+```
+
+**Why Qdrant?** Vectors are stored as points in a collection (`legal_chunks_<dim>`), with a payload carrying `doc_id`, `chunk_id`, heading, section number, page range, and the chunk text. A per-document filter (`doc_id`) isolates each contract, and deterministic point IDs (`uuid5(chunk_id)`) make re-indexing idempotent. When `QDRANT_URL` is not set, qdrant-client's embedded local mode provides the same API for zero-infrastructure development; in Docker Compose it talks to the real Qdrant server.
+
+### Request lifecycle (upload → streaming summary)
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant UI as React UI
+    participant API as FastAPI
+    participant Pipeline as Job pipeline
+    participant Store as BM25 + Qdrant
+    participant LLM as Ollama / OpenAI
+
+    User->>UI: Select PDF + clauses
+    UI->>API: POST /api/documents (multipart)
+    API->>API: Validate PDF, size, clauses
+    API-->>UI: 202 { document_id, job_id }
+    UI->>API: GET /api/jobs/{id}/stream (EventSource)
+
+    API->>Pipeline: Start background job
+    Pipeline->>Pipeline: Extract → segment → chunk → vectorize
+    Pipeline->>Store: Upsert chunks into Qdrant + build BM25 index
+    Pipeline-->>UI: SSE status · document · indexed · provider
+
+    loop Each clause, up to 4 concurrently
+        Pipeline->>Store: Hybrid retrieve (BM25 + Qdrant → RRF)
+        Store-->>Pipeline: Top-k chunks with section/page metadata
+        alt Relevant chunks found
+            Pipeline->>LLM: Grounded prompt (temperature 0)
+            loop Token stream
+                LLM-->>Pipeline: delta
+                Pipeline-->>UI: SSE clause_delta
+            end
+            Pipeline-->>UI: SSE clause_done (summary + citations)
+        else Nothing relevant
+            Pipeline-->>UI: SSE clause_done ("Clause Not Found")
+        end
+    end
+
+    Pipeline-->>UI: SSE done (timings)
+    UI->>UI: Close stream, enable Markdown report export
+```
+
+The job keeps an append-only event log. Each SSE event carries an `id`; if the browser reconnects it sends `Last-Event-ID` and the backend replays only missed events. Polling `GET /api/jobs/{id}` returns the same snapshot for non-streaming clients.
+
+### Ingestion, indexing, and retrieval pipeline
+
+```mermaid
+flowchart TD
+    PDF["PDF upload (≤ 25 MB, ≤ 200 pages)"] --> Extract["1 · Extract<br/>PyMuPDF text layer per page"]
+    Extract -->|"page under 40 chars"| OCR["OCR fallback<br/>PyMuPDF + Tesseract (optional)"]
+    OCR --> Pages
+    Extract --> Pages["PageText[]<br/>text + method per page"]
+    Pages --> Segment["2 · Segment<br/>sequential heading parser + preamble"]
+    Segment --> Sections["Sections<br/>number · heading · page span · text"]
+    Sections --> Chunk["3 · Chunk<br/>sentence-aware ≤ 1200 chars · 150 overlap"]
+    Chunk --> BM25["BM25 index<br/>+ legal synonym expansion"]
+    Chunk --> Vectorize["Vectorize chunks<br/>embeddings or local hash · 384d"]
+    Vectorize --> QD[("Qdrant collection<br/>legal_chunks_384")]
+
+    BM25 --> Retrieve["4 · Retrieve per clause"]
+    QD --> Retrieve
+    Retrieve --> RRF["RRF fusion + relevance floor"]
+    RRF --> Gate{"Relevant chunks?"}
+    Gate -->|"No"| NotFound["Clause Not Found<br/>skips the LLM entirely"]
+    Gate -->|"Yes"| Prompt["5 · Grounded prompt<br/>chunk delimiters + metadata"]
+    Prompt --> Summarize["Stream summary<br/>temperature 0 · concurrent"]
+    Summarize --> Citations["Attach citations from retrieval metadata"]
+    NotFound --> Done["SSE clause_done · done"]
+    Citations --> Done
+    BM25 -.->|"Qdrant unavailable"| Retrieve
+
+    classDef step fill:#fffdf8,stroke:#9c7438,color:#1c1a16
+    classDef store fill:#e6efe8,stroke:#3d6350,color:#1c1a16
+    classDef gate fill:#f6e7e2,stroke:#8a3328,color:#1c1a16
+    class Extract,Segment,Chunk,Retrieve,Prompt,Summarize step
+    class BM25,QD,Citations store
+    class Gate,NotFound gate
 ```
 
 ---
 
-## **📜 License**  
-This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
+## How the pipeline works
+
+### 1. Extract — text layer first, OCR only when necessary
+
+PyMuPDF reads each page's text layer with `sort=True`. Only pages with fewer than 40 characters trigger OCR via `page.get_textpage_ocr(...)`; failures (for example, Tesseract not installed) become non-fatal warnings. Each page records how it was extracted (`text`, `ocr`, or `empty`).
+
+On the bundled 10-page sample contract: **10/10 pages via text layer, ~140 ms**, zero OCR.
+
+### 2. Segment — parse contract structure before chunking
+
+A contract split every 1,000 characters ignores section boundaries and cuts obligations in half. ClauseSense instead scans lines for sequential top-level sections:
+
+- A line starting with `N.` where `N` is exactly the next expected section number (starting at 1), followed by an ALL-CAPS heading (`1. DUTIES.`, `4. EARLY TERMINATION.`, `9. HARASSMENT. The COMMISSION maintains…`).
+- Headings may be on their own line or share a line with the body; the heading is separated from the remainder.
+- Text before section 1 becomes a **Preamble** section so recitals and parties are never dropped.
+- Documents without sequential numbering fall back to heuristics (`ARTICLE`, `SECTION`, `EXHIBIT`, standalone ALL-CAPS headings), and finally to a single Document section.
+
+The sample contract parses into **25 sections** (24 numbered + Preamble), each with page span and character count.
+
+### 3. Chunk — sentence-aware packing inside sections
+
+Within each section, paragraphs are split into sentences and packed up to ~1,200 characters with ~150 characters of overlap. Chunks **never cross a section boundary**, so every chunk inherits a trustworthy section number, heading, and page span for citations. The heading is duplicated in the indexed text to boost section-level matches.
+
+### 4. Index & retrieve — hybrid search with fusion
+
+Two independent rankers run over the same chunks:
+
+- **BM25 (in-process)** — classic keyword scoring (`k1=1.5`, `b=0.75`) with light stemming, stopwords, and a small legal synonym map (e.g. *insurance → coverage, policy*; *termination → cancel, early*; *indemnification → indemnify, liability*). This is fast, explainable, and excellent for legal terms of art.
+- **Qdrant vector search** — cosine similarity over chunk vectors, filtered to the current `doc_id`. If `EMBEDDING_MODEL` is configured, vectors come from any OpenAI-compatible `/embeddings` endpoint. Otherwise a deterministic local **hashed bag-of-words vector** (unigrams + bigrams, signed hashing trick, L2-normalized, 384 dimensions) keeps semantic-style ranking available offline with zero model downloads.
+
+The two ranked lists are combined with **Reciprocal Rank Fusion**:
+
+```
+RRF score(chunk) = 1 / (60 + bm25_rank) + 1 / (60 + qdrant_rank)
+```
+
+If BM25 finds zero lexical matches, only Qdrant hits above `QDRANT_MIN_SCORE` survive. That relevance floor is why a clause like *“quantum entanglement”* returns **Clause Not Found** without calling the LLM at all.
+
+### 5. Generate — grounded, concurrent, streamed
+
+For each requested clause (up to 8):
+
+- Chunks are formatted with explicit headers: `[Source 3 | Section 5 — INDEMNIFICATION… | page 3]`.
+- The system prompt restricts answers to the context, temperature is 0, and the model is instructed to reply `Clause Not Found` when unsupported.
+- Up to 4 clauses summarize concurrently (`MAX_CONCURRENCY`), each streaming tokens to the browser as SSE `clause_delta` events.
+- Requests retry once if they fail before the first token, use explicit connect/read timeouts, and run a stream filter that strips inline think blocks if a local model emits them in content.
+- **Citations are never requested from the LLM.** After retrieval, the top distinct sections are converted to citation objects (`section_no`, `heading`, `page_start`, `page_end`, relevance score) and attached to the finished clause.
+
+Providers are resolved automatically: `openai` if an API key or custom base URL is set → `ollama` if reachable → deterministic `extractive` fallback (sentence selection by query-term overlap) so the app never hard-fails offline.
+
+### 6. Cache — skip work that was already done
+
+- **Document cache**: parsed sections and chunks are stored under `.cache/legal_summarizer/documents/` keyed by SHA-256 (plus chunk settings). Re-uploading the same PDF skips extraction, segmentation, and chunking; BM25/vector indexing still runs to bind to the current store.
+- **Summary cache**: keyed by document hash + normalized clause + provider + model + `TOP_K` + token limit. Re-running the same clauses returns cached summaries instantly (and still replays as normal SSE events).
 
 ---
 
-## **💡 Contributing** 
-Contributions are welcome! Feel free to submit an issue or a pull request.
+## How we built it
+
+This project is a rebuild of an early Streamlit + LangChain + Weaviate demo. Here is the path from prototype to working system.
+
+### 1. Recon: what was actually broken
+
+Reading the original ~200 lines of code surfaced blockers before any new feature work:
+
+| Issue found | Impact |
+|---|---|
+| `WeaviateStore.__init__` overwrote `api_key` with the URL and never defined `self.url` | Every run crashed with `AttributeError` |
+| Pipeline always called OCR (`extract_from_scanned_pdf`) | Slow, lossy, and failed when Tesseract wasn't installed; ignored the clean text layer |
+| Heading detection used `line.isupper()` | 35% of the sample contract landed under one bogus heading (`COMMISSION __ / .`), and the preamble was dropped |
+| Weaviate schema created per request without a vectorizer, exceptions swallowed | Leaked classes and crashed on query |
+| `requirements.txt` was a 222-line freeze of an unrelated CUDA/ML environment (`detectron2+cu113`, torch, chainlit…) | `pip install -r requirements.txt` was impossible |
+| No tests, no config docs, typo package (`utils/__inti__.py`) | Nothing verifiable |
+
+### 2. Decide the architecture
+
+We kept the core product idea and rebuilt the shell around three principles: **streaming UX**, **deterministic grounding**, and **boring deployment**.
+
+- FastAPI for async jobs + SSE (one language for pipeline, API, and tests).
+- Native `httpx` streaming to OpenAI-compatible endpoints instead of LangChain abstractions (far fewer dependencies, full control over tokens and retries).
+- **Qdrant** replaces Weaviate: clean payload filtering, simple local/Docker duality, and a small client dependency.
+- Vite + React + TypeScript frontend with an editorial "review desk" aesthetic instead of Streamlit reruns.
+- Docker Compose with nginx configured explicitly for unbuffered SSE.
+
+### 3. Build the backend pipeline
+
+Modules are small and single-purpose under `app/services/`: `pdf.py` (extraction) → `segmenter.py` → `chunker.py` → `retrieval.py` + `qdrant_store.py` + `embeddings.py` → `llm.py` → `pipeline.py`, orchestrated by `documents.py`, `jobs.py`, and `cache.py`. CPU-heavy work (PDF parsing, BM25 build) runs in `asyncio.to_thread`; Qdrant calls are wrapped in a lock-protected store and degrade gracefully to BM25-only if the server is unreachable.
+
+### 4. Add jobs and Server-Sent Events
+
+Uploads return `202` with a `job_id`; the pipeline publishes typed events to an in-memory append-only log with an `asyncio.Condition`. The SSE endpoint streams from a cursor and resumes from `Last-Event-ID`, emitting keep-alive comments while waiting. This makes streaming, polling, and reconnect all work from one source of truth.
+
+### 5. Build the frontend
+
+The React app renders pending/streaming/done cards from SSE events (reducing events into per-clause state), shows a pipeline stepper driven by `status` events, renders the document outline from metadata, and generates a Markdown report client-side. The browser flow handles upload reuse: if the same file is loaded and you change clauses, it calls `/summarize` on the indexed document instead of re-uploading.
+
+### 6. Package and test
+
+`Dockerfile` uses `uv sync --frozen --no-dev`; the frontend Dockerfile builds with Node and serves via nginx with `proxy_buffering off` and long read timeouts so SSE tokens arrive immediately. Testing covered three layers: pytest for extraction/segmentation/retrieval/API/SSE, a live Ollama run against the sample contract, and a headless Chrome/Playwright pass that uploaded a PDF and watched real summaries stream into the UI.
 
 ---
 
-### **💡 Need Help?**
-If you have any questions, feel free to reach out! 🚀
+## Engineering decisions & trade-offs
 
+| Decision | Why | Trade-off |
+|---|---|---|
+| Native `httpx` instead of LangChain | Fewer deps, clean streaming, modern OpenAI-compatible protocol | We own prompt/retry logic (~200 lines) |
+| Qdrant remote in Docker **and** embedded local fallback | One-command deployment and zero-setup dev | Local embedded mode has a ~2–4 s cold start; remote Qdrant recommended for real use |
+| Deterministic citations from retrieval metadata | Models can't hallucinate page numbers; cheap to render | Citations point to retrieved sections, not necessarily sentence-level spans |
+| Hybrid BM25 + hashed vectors by default | Works offline, no embedding model download; BM25 excels at legal terms | Hashed vectors are lexical-ish; set `EMBEDDING_MODEL` for true semantics |
+| Relevance floor when BM25 is empty | Prevents nonsense clauses from getting a confident LLM answer | Very loosely phrased clauses may need broader wording |
+| In-memory job store + SSE log | Simple, no Redis dependency for local usage | Single uvicorn worker; jobs reset on restart |
+| Disk cache keyed by SHA-256 | Repeat uploads/summaries are near-instant | Cache directory grows; clear `.cache` freely |
+| Extractive fallback | Demo and tests run without any model or key | Extractive summaries are quotes, not polished prose |
+| Unbuffered nginx SSE config | Reverse proxies otherwise buffer SSE and break streaming | Must remember `proxy_buffering off` when adding a proxy |
 
+---
 
+## Performance notes
+
+Measured locally on the included 10-page sample contract (`data/sample-contract.pdf`, ~32k chars), Python 3.13, embedded Qdrant, and Ollama `qwen3.5:0.8b`:
+
+| Stage | Result |
+|---|---|
+| PDF extraction (`text` layer, 10 pages) | ~140 ms |
+| Section segmentation (25 sections) | ~1 ms |
+| Chunking (44 chunks) | ~3 ms |
+| BM25 index build | ~4 ms |
+| Hybrid retrieval per clause | ~2–20 ms warm (local Qdrant); occasional ~300–500 ms under first concurrent burst |
+| Cached document re-ingest | ~0.3 s |
+| Cached re-summarize of 5 clauses | ~0.03 s (job), ~0.3 s end-to-end HTTP |
+| 4 new clauses via Ollama 0.8B | ~15–20 s wall clock concurrent, ~2–3 s per clause first-token ~9 s |
+
+The UI displays a **Performance breakdown** per job with extraction, segmentation, chunking, BM25, vectorization, Qdrant, summarization, and total timings.
+
+---
+
+## Local development
+
+### Requirements
+
+- Python 3.10+ and [uv](https://docs.astral.sh/uv/)
+- Node 20.19+ / 22+ (Node 24 tested) and npm
+- Optional: Docker Compose; Ollama; Tesseract for image-only PDFs
+
+### Commands
+
+```bash
+# Backend
+uv sync
+uv run uvicorn app.main:app --reload --port 8000
+
+# Frontend (separate terminal)
+cd frontend
+npm install
+npm run dev
+
+# Checks
+uv run ruff check .
+uv run pytest -q
+cd frontend && npm run build
+```
+
+If `frontend/dist` exists, opening http://127.0.0.1:8000 serves the built SPA and API from one port.
+
+---
+
+## Configuration
+
+Copy `.env.example` to `.env` and edit as needed. All settings are environment variables (pydantic-settings).
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `LLM_PROVIDER` | `auto` | `auto`, `openai`, `ollama`, or `extractive` |
+| `OPENAI_API_KEY` / `LLM_API_KEY` | — | Key for OpenAI-compatible `/chat/completions` |
+| `OPENAI_BASE_URL` / `LLM_BASE_URL` | `https://api.openai.com/v1` | Compatible endpoint (OpenRouter, vLLM, LiteLLM…) |
+| `LLM_MODEL` / `OPENAI_MODEL` | `gpt-4o-mini` | Chat model |
+| `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | Local Ollama endpoint |
+| `OLLAMA_MODEL` | `qwen3.5:0.8b` | Local Ollama model |
+| `OLLAMA_REASONING_EFFORT` | `none` | Sent to Ollama to skip thinking traces |
+| `EMBEDDING_MODEL` | — (local hash vectors) | Optional OpenAI-compatible embeddings model |
+| `EMBEDDING_BASE_URL`, `EMBEDDING_API_KEY` | — | Embedding endpoint overrides |
+| `QDRANT_URL` | — (embedded local) | Remote Qdrant URL; Compose sets `http://qdrant:6333` |
+| `QDRANT_API_KEY` | — | Qdrant auth |
+| `QDRANT_COLLECTION` | `legal_chunks` | Collection name prefix (`<prefix>_<dim>`) |
+| `QDRANT_MIN_SCORE` | `0.25` | Vector-only relevance floor |
+| `MAX_UPLOAD_MB` / `MAX_PAGES` / `MAX_CLAUSES` | `25` / `200` / `8` | Request limits |
+| `MAX_CONCURRENCY` / `TOP_K` | `4` / `6` | Parallel LLM calls / chunks retrieved per clause |
+| `CHUNK_SIZE` / `CHUNK_OVERLAP` | `1200` / `150` | Chunking (characters) |
+| `LLM_MAX_TOKENS` / `LLM_TIMEOUT_SECONDS` | `500` / `120` | Generation limits |
+| `OCR_FALLBACK` | `true` | OCR low-text pages via PyMuPDF/Tesseract |
+| `USE_CACHE` / `CACHE_DIR` | `true` / `.cache/legal_summarizer` | Disk cache |
+| `CORS_ORIGINS` | localhost dev origins | Allowed browser origins |
+
+---
+
+## API reference
+
+| Method | Path | Description |
+|---|---|---|
+| `GET` | `/api/health` | Resolved LLM provider/model, Qdrant mode + reachability, limits |
+| `POST` | `/api/documents` | Multipart `file` + optional `clauses` JSON array → `202 {document_id, job_id, filename}` |
+| `POST` | `/api/documents/{id}/summarize` | `{ "clauses": [...] }` against an already-indexed document → `202 {document_id, job_id}` |
+| `GET` | `/api/jobs/{job_id}` | Job snapshot: status, stage, clause results, timings |
+| `GET` | `/api/jobs/{job_id}/stream` | SSE stream; supports `Last-Event-ID` replay. Events: `status`, `document`, `indexed`, `provider`, `clause_start`, `clause_delta`, `clause_done`, `done`, `error` |
+| `GET` | `/api/documents/{id}` | Document metadata, extraction info, representation, Qdrant collection, section outline |
+
+Quick API example:
+
+```bash
+curl -F "file=@data/sample-contract.pdf" \
+     -F 'clauses=["Insurance","Early termination"]' \
+     http://127.0.0.1:8000/api/documents
+
+curl -N http://127.0.0.1:8000/api/jobs/<job_id>/stream
+```
+
+SSE responses send `Cache-Control: no-cache`, `X-Accel-Buffering: no`, keep-alive comments, and monotonic event IDs for reconnect.
+
+---
+
+## Testing
+
+```bash
+uv run pytest -q          # 6 tests
+uv run ruff check .
+cd frontend && npm run build
+```
+
+The pytest suite covers:
+
+1. Real sample-contract extraction + segmentation (10 pages, 24 numbered sections + Preamble, page/heading assertions)
+2. Heuristic segmentation for unnumbered documents
+3. Hybrid BM25 + Qdrant retrieval ranking for *insurance*, *indemnification*, *termination*, *payment terms*, *harassment*, *safety*
+4. Summary-cache key normalization and round-trip
+5. Full API flow through `TestClient`: upload → SSE/done → citations → unrelated clause returns `Clause Not Found` → `Last-Event-ID` replay → re-summarize on cached index
+6. Validation errors (wrong type, fake PDF, too many clauses, missing document)
+
+Manual/UI testing used local Ollama (`qwen3.5:0.8b`) and headless Chrome automation: upload the sample PDF, add a custom clause, verify streamed cards, citation pills, outline count, report button, and zero console errors.
+
+---
+
+## Project layout
+
+```
+legal_summarizer/
+├── app/
+│   ├── main.py                 FastAPI factory, CORS, optional static frontend mount
+│   ├── config.py               pydantic-settings configuration
+│   ├── models.py               Pydantic models (chunks, citations, jobs)
+│   ├── api/routes.py           upload, summarize, SSE, health endpoints
+│   └── services/
+│       ├── pdf.py              PyMuPDF text-first extraction + OCR fallback
+│       ├── segmenter.py        sequential numbered/heuristic section parser
+│       ├── chunker.py          sentence-aware, section-bounded chunking
+│       ├── retrieval.py        BM25 + synonyms + RRF hybrid retrieval
+│       ├── qdrant_store.py     Qdrant wrapper (remote or embedded local)
+│       ├── embeddings.py       OpenAI-compatible + local hashed vectors
+│       ├── llm.py              provider resolution, prompts, streaming, extractive fallback
+│       ├── pipeline.py         ingest + concurrent summarize orchestration
+│       ├── jobs.py             in-memory jobs + replayable event log
+│       ├── documents.py        document store + indexing
+│       └── cache.py            disk document & summary cache
+├── frontend/
+│   ├── src/                    React + TypeScript UI
+│   ├── nginx.conf              nginx SPA + unbuffered /api SSE proxy
+│   ├── Dockerfile              Node build → nginx
+│   └── vite.config.ts          dev proxy /api → 127.0.0.1:8000
+├── tests/test_pipeline.py
+├── docs/screenshots/           UI screenshots used in this README
+├── data/sample-contract.pdf    10-page sample Professional Services Agreement
+├── Dockerfile                  FastAPI API image (uv sync)
+├── docker-compose.yml          qdrant + api + web
+├── pyproject.toml / uv.lock
+├── .env.example
+├── PLAN.md                     original rebuild plan and recon notes
+└── README.md
+```
+
+---
+
+## Limitations & next steps
+
+- **Single-process jobs**: job state lives in memory and the event log is per process. For horizontal scaling, move jobs to Redis/arq or a task queue, and store caches on shared storage.
+- **Small local model quality**: `qwen3.5:0.8b` is fast enough for demos but can blur nuance or over-generalize. Use a larger Ollama model or an OpenAI-compatible model for production-grade prose. Citations let you spot and verify drift.
+- **Clip-level citations**: citations point to retrieved sections/pages, not character-level spans. Adding PDF highlight coordinates via PyMuPDF text search is a natural next step.
+- **Local hashed vectors** are lexical; configure `EMBEDDING_MODEL` for genuine semantic search.
+- **Image-only PDFs** need Tesseract available for PyMuPDF's OCR fallback (otherwise pages yield a warning).
+- **Docker images were validated via config generation on the dev machine; run `docker compose up --build` to confirm architecture-specific images.**
+
+## License
+
+MIT — see [LICENSE](LICENSE).
